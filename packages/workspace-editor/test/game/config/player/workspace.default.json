@@ -1,0 +1,21 @@
+{
+    "version": 2,
+    "pages": [
+        {
+            "id": "home",
+            "title": "Home",
+            "widgets": [
+                { "id": "w-items", "type": "items", "x": 0, "y": 0, "cols": 6, "rows": 4 },
+                {
+                    "id": "w-notes",
+                    "type": "notes",
+                    "x": 6,
+                    "y": 0,
+                    "cols": 6,
+                    "rows": 3,
+                    "settings": { "title": "Rules", "body": "Be nice" }
+                }
+            ]
+        }
+    ]
+}

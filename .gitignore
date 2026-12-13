@@ -89,3 +89,6 @@ coverage/
 .pack-*/
 *.tgz
 
+
+# Workspace editor working copies
+.gc-workspace/

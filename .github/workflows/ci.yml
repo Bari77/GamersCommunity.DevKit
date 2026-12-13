@@ -40,3 +40,36 @@ jobs:
         env:
           NODE_AUTH_TOKEN: ${{ secrets.PACKAGES_READ_TOKEN || secrets.GITHUB_TOKEN }}
           NODE_OPTIONS: --max-old-space-size=4096
+
+      - name: Install Chrome
+        uses: browser-actions/setup-chrome@v1
+        id: chrome
+
+      - name: Test the packages
+        run: npm test --workspaces --if-present
+        env:
+          CHROME_BIN: ${{ steps.chrome.outputs.chrome-path }}
+
+      - name: Build the docs
+        run: npm run docs:build
+
+      - name: Browser tests
+        run: npm run test:e2e --workspace=@bari77/gc-docs
+        env:
+          CHROME_BIN: ${{ steps.chrome.outputs.chrome-path }}
+
+      # Same job as the packages: it is the one a dependency update must pass to be merged.
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Authenticate GitHub Packages (NuGet)
+        run: |
+          dotnet nuget update source github \
+            --username "${{ github.actor }}" \
+            --password "${{ secrets.PACKAGES_READ_TOKEN || secrets.GITHUB_TOKEN }}" \
+            --store-password-in-clear-text \
+            --configfile nuget.config
+
+      - name: Test the DevGateway
+        run: dotnet test GamersCommunity.DevKit.sln -c Release

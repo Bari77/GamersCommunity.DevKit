@@ -1,0 +1,5 @@
+{
+    "name": "gc-workspace-editor-test-game",
+    "private": true,
+    "description": "Smallest game front the workspace editor can open, copied aside by the tests"
+}

@@ -16,7 +16,8 @@
     },
     "scripts": {
         "build": "tsc -p tsconfig.json",
-        "build:editor": "vite build --config editor/vite.config.mts"
+        "build:editor": "vite build --config editor/vite.config.mts",
+        "test": "node --test ./test/validate.test.mjs ./test/editor.test.mjs"
     },
     "dependencies": {
         "@analogjs/vite-plugin-angular": "2.7.2",
@@ -40,6 +41,7 @@
         "zone.js": "0.15.1"
     },
     "devDependencies": {
+        "playwright-core": "^1.66.0",
         "typescript": "~5.9.2"
     },
     "peerDependencies": {

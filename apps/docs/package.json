@@ -4,7 +4,8 @@
     "description": "Component gallery and integration guide for the GamersCommunity DevKit",
     "scripts": {
         "start": "ng serve",
-        "build:site": "ng build"
+        "build:site": "ng build",
+        "test:e2e": "node --test e2e/smoke.test.mjs"
     },
     "dependencies": {
         "@angular/animations": "21.2.22",
@@ -30,6 +31,8 @@
         "@angular/build": "21.2.22",
         "@angular/cli": "21.2.22",
         "@angular/compiler-cli": "21.2.22",
+        "esbuild": "^0.28.1",
+        "playwright-core": "^1.66.0",
         "typescript": "~5.9.2"
     },
     "license": "UNLICENSED"

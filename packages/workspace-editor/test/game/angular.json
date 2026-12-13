@@ -1,0 +1,13 @@
+{
+    "projects": {
+        "game": {
+            "architect": {
+                "build": {
+                    "options": {
+                        "styles": ["node_modules/@bari77/gc-theme/src/global.scss"]
+                    }
+                }
+            }
+        }
+    }
+}

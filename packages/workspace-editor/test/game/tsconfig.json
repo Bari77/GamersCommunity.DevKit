@@ -1,0 +1,20 @@
+{
+    "compilerOptions": {
+        "strict": true,
+        "skipLibCheck": true,
+        "isolatedModules": true,
+        "esModuleInterop": true,
+        "experimentalDecorators": true,
+        "moduleResolution": "bundler",
+        "importHelpers": true,
+        "target": "ES2022",
+        "module": "ES2022",
+        "baseUrl": "./src",
+        "paths": {
+            "@shared/*": ["app/shared/*"]
+        }
+    },
+    "angularCompilerOptions": {
+        "strictTemplates": true
+    }
+}
