@@ -1,0 +1,37 @@
+{
+    "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+    "description": "Shared Renovate preset for every GamersCommunity repository. Each repository extends it from its renovate.json.",
+    "extends": ["config:recommended", "group:all", ":disableDependencyDashboard"],
+    "timezone": "Europe/Paris",
+    "schedule": ["* 0-8 * * 1"],
+    "prConcurrentLimit": 2,
+    "branchConcurrentLimit": 2,
+    "prHourlyLimit": 0,
+    "rebaseWhen": "conflicted",
+    "rangeStrategy": "bump",
+    "labels": ["dependencies"],
+    "commitMessageAction": "Bump",
+    "packageRules": [
+        {
+            "description": "Weekly bump of external dependencies: one grouped PR, opened Monday morning, merged by hand.",
+            "matchPackageNames": ["*"],
+            "groupName": "external dependencies",
+            "groupSlug": "external",
+            "commitMessageTopic": "external dependencies",
+            "automerge": false
+        },
+        {
+            "description": "GamersCommunity packages (Core NuGet, DevKit npm lockstep): bumped as soon as a version is published, merged by GitHub once CI is green.",
+            "matchPackageNames": ["GamersCommunity.*", "@bari77/gc-*"],
+            "groupName": "GamersCommunity packages",
+            "groupSlug": "gamerscommunity",
+            "commitMessageTopic": "GamersCommunity packages",
+            "schedule": ["at any time"],
+            "prPriority": 10,
+            "labels": ["dependencies", "internal"],
+            "automerge": true,
+            "automergeType": "pr",
+            "platformAutomerge": true
+        }
+    ]
+}
