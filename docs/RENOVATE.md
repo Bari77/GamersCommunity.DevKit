@@ -9,11 +9,13 @@ the GitHub Packages credentials are in [`.github/renovate/config.js`](../.github
 
 | PR                                                                                | When                                 | Merge                                          |
 | --------------------------------------------------------------------------------- | ------------------------------------ | ---------------------------------------------- |
-| **Bump external dependencies** (all of them, one PR)                              | Monday early morning (Europe/Paris)  | By hand, once CI is green                      |
+| **Bump external dependencies** (minor and patch, one PR)                          | Monday early morning (Europe/Paris)  | Automatic (GitHub auto-merge) once CI is green |
+| **Bump external dependencies (major)** (one PR)                                   | Monday early morning (Europe/Paris)  | By hand                                        |
 | **Bump GamersCommunity packages** (`GamersCommunity.*` NuGet, `@bari77/gc-*` npm) | Right after a Core or DevKit release | Automatic (GitHub auto-merge) once CI is green |
 
-At most two Renovate PRs are open per repository: one of each kind. An open PR is only rebased when it
+At most three Renovate PRs are open per repository: one of each kind. An open PR is only rebased when it
 has conflicts, so CI does not run again on every push to `main`. There is no dependency dashboard issue.
+A repository without CI (Local) has no check for GitHub to wait on, so its PRs stay open until merged by hand.
 
 ## Triggers
 
