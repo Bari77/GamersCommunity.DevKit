@@ -1,0 +1,43 @@
+# Dependency updates (Renovate)
+
+One self-hosted Renovate run, in [`.github/workflows/renovate.yml`](../.github/workflows/renovate.yml),
+updates every GamersCommunity repository. Each repository has a `renovate.json` that extends the shared
+preset [`.github/renovate/default.json`](../.github/renovate/default.json); the list of repositories and
+the GitHub Packages credentials are in [`.github/renovate/config.js`](../.github/renovate/config.js).
+
+## What each repository receives
+
+| PR                                                                                | When                                 | Merge                                          |
+| --------------------------------------------------------------------------------- | ------------------------------------ | ---------------------------------------------- |
+| **Bump external dependencies** (all of them, one PR)                              | Monday early morning (Europe/Paris)  | By hand, once CI is green                      |
+| **Bump GamersCommunity packages** (`GamersCommunity.*` NuGet, `@bari77/gc-*` npm) | Right after a Core or DevKit release | Automatic (GitHub auto-merge) once CI is green |
+
+At most two Renovate PRs are open per repository: one of each kind. An open PR is only rebased when it
+has conflicts, so CI does not run again on every push to `main`. There is no dependency dashboard issue.
+
+## Triggers
+
+- `schedule`: Monday 04:00 UTC, for the weekly external PR.
+- `workflow_run` on **Release** (DevKit tag): new `@bari77/gc-*` versions.
+- `repository_dispatch` `gamerscommunity-release`: sent by Core's release workflow after it publishes the NuGet packages.
+- `workflow_dispatch`: run it by hand from the Actions tab.
+
+## One-time setup
+
+1. A classic personal access token with `repo`, `workflow` and `read:packages`, stored as the
+   `RENOVATE_TOKEN` Actions secret in **DevKit** (runs Renovate) and **Core** (sends the dispatch).
+   PRs opened with this token trigger CI, which a `GITHUB_TOKEN` would not.
+2. In each consumer repository: _Settings → General → Allow auto-merge_, and a ruleset on `main` that
+   requires the CI checks to pass (repository admins in the bypass list, so direct pushes still work).
+   Without required checks GitHub has nothing to wait for and cannot auto-merge.
+
+## Adding a repository
+
+Add it to `repositories` in `config.js` and commit a `renovate.json` to it:
+
+```json
+{
+    "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+    "extends": ["local>Bari77/GamersCommunity.DevKit//.github/renovate/default"]
+}
+```
