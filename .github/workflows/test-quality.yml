@@ -1,6 +1,7 @@
 name: Test quality
 
 # Every Sunday, Stryker.NET injects small bugs in each backend and counts the ones its tests catch.
+# Only the backends that changed since their last measure are done again.
 # The summary of the run is the report to read on Monday morning. Never part of the CI of a push: it takes hours.
 on:
   schedule:
@@ -10,6 +11,10 @@ on:
       files:
         description: "Only these files, for a quick check of the workflow (example: **/HealthService.cs)"
         required: false
+      all:
+        description: "Measure every backend again, even unchanged"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -34,16 +39,32 @@ jobs:
         with:
           node-version: "22"
 
-      - name: List the repositories with a Stryker configuration
-        id: list
+      - name: Find the previous report
         run: |
-          matrix=$(node .github/scripts/test-quality-repos.mjs)
-          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+          id=$(gh run list --workflow test-quality.yml --status completed --limit 20 --json databaseId \
+            --jq "map(select(.databaseId != ${{ github.run_id }}))[].databaseId" \
+            | while read -r run; do gh run download "$run" --name test-quality --dir previous 2>/dev/null && echo "$run" && break; done) || true # None yet on the first run.
+          echo "Compared with run: ${id:-none}"
         env:
           GH_TOKEN: ${{ github.token }}
 
+      - name: Find the backends that changed
+        id: list
+        run: |
+          matrix=$(node .github/scripts/test-quality-repos.mjs previous/scores.json plan.json)
+          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MEASURE_ALL: ${{ inputs.all || inputs.files != '' }}
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: plan
+          path: plan.json
+
   mutate:
     needs: repositories
+    if: ${{ fromJSON(needs.repositories.outputs.matrix).include[0] != null }}
     name: ${{ matrix.repo }}
     runs-on: ubuntu-latest
     timeout-minutes: 350
@@ -123,19 +144,12 @@ jobs:
           pattern: stryker-*
           path: current
 
-      - name: Find the previous report
-        run: |
-          id=$(gh run list --workflow test-quality.yml --status completed --limit 20 --json databaseId \
-            --jq "map(select(.databaseId != ${{ github.run_id }}))[].databaseId" \
-            | while read -r run; do gh run download "$run" --name test-quality --dir previous 2>/dev/null && echo "$run" && break; done) || true # None yet on the first run.
-          echo "Compared with run: ${id:-none}"
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: plan
 
       - name: Write the report
-        run: node .github/scripts/test-quality.mjs current previous/scores.json scores.json >> "$GITHUB_STEP_SUMMARY"
-        env:
-          MATRIX: ${{ needs.repositories.outputs.matrix }}
+        run: node .github/scripts/test-quality.mjs current plan.json scores.json >> "$GITHUB_STEP_SUMMARY"
 
       # A quick check on a few files says nothing about the trend.
       - uses: actions/upload-artifact@v4

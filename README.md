@@ -41,7 +41,7 @@ See [docs/RELEASE.md](docs/RELEASE.md) — **tag `vX.Y.Z` → Release + npm + GH
 
 Architecture: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
-Test quality of the backends: summary of the latest [Test quality run](https://github.com/Bari77/GamersCommunity.DevKit/actions/workflows/test-quality.yml), every Sunday.
+Test quality of the backends: summary of the latest [Test quality run](https://github.com/Bari77/GamersCommunity.DevKit/actions/workflows/test-quality.yml), every Sunday. Only the backends that changed since their last measure run again.
 
 ## Developing DevKit (leads)
 

@@ -1,45 +1,40 @@
 // Turns the Stryker JSON reports of every repository into one Markdown report, on stdout.
-// MATRIX holds the output of test-quality-repos.mjs.
-// Usage: node test-quality.mjs <reports folder> <previous scores.json> <scores.json to write>
+// Repositories that were not measured this time keep their last result.
+// Usage: node test-quality.mjs <reports folder> <plan.json of test-quality-repos.mjs> <scores.json to write>
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const REPOS = JSON.parse(process.env.MATRIX).include.map(({ repo }) => repo);
 const WEAKEST = 5;
+const TODAY = new Date().toISOString().slice(0, 10);
+const RUN = `${process.env.GITHUB_SERVER_URL}/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}`;
 
-const [folder, previousFile, scoresFile] = process.argv.slice(2);
-const previous = existsSync(previousFile) ? JSON.parse(readFileSync(previousFile, "utf8")) : {};
+const [folder, planFile, scoresFile] = process.argv.slice(2);
 const scores = {};
 const rows = [];
 const details = [];
 
-for (const repo of REPOS) {
-    const report = findReport(join(folder, `stryker-${repo}`));
-    if (!report) {
+for (const { repo, fingerprint, changed, previous } of JSON.parse(readFileSync(planFile, "utf8"))) {
+    const report = changed ? findReport(join(folder, `stryker-${repo}`)) : null;
+    if (changed && !report) {
         rows.push(`| ${repo} | ⚠️ no result | | | | |`);
+        // Its old fingerprint no longer matches, so the next run tries again.
+        if (previous) scores[repo] = previous;
         continue;
     }
 
-    const files = Object.entries(report.files).map(([path, file]) => ({ path, ...count(file.mutants) }));
-    const total = sum(files);
-    const score = percent(total);
-    scores[repo] = score;
+    const result = report ? { fingerprint, date: TODAY, run: RUN, ...measure(report) } : previous;
+    scores[repo] = result;
+    const { score, total, weakest } = result;
+    const since = report ? trend(score, previous?.score) : `unchanged since [${result.date}](${result.run})`;
     rows.push(
-        `| ${repo} | ${light(score)} **${format(score)}** | ${trend(score, previous[repo])} | ${total.caught} | ${total.survived} | ${total.uncovered} |`,
+        `| ${repo} | ${light(score)} **${format(score)}** | ${since} | ${total.caught} | ${total.survived} | ${total.uncovered} |`,
     );
-
-    const weakest = files
-        .filter((file) => file.survived + file.uncovered > 0)
-        .sort((a, b) => b.survived + b.uncovered - (a.survived + a.uncovered))
-        .slice(0, WEAKEST);
     details.push(
         `### ${repo}`,
         "",
         "| File | Score | Survived | Not covered |",
         "| --- | ---: | ---: | ---: |",
-        ...weakest.map(
-            (file) => `| ${shorten(file.path)} | ${format(percent(file))} | ${file.survived} | ${file.uncovered} |`,
-        ),
+        ...weakest.map((file) => `| ${file.path} | ${format(percent(file))} | ${file.survived} | ${file.uncovered} |`),
         "",
     );
 }
@@ -61,12 +56,23 @@ console.log(
         "- **Not covered**: no test runs this code.",
         "",
         "The `stryker-*` artifacts below hold the full HTML reports, with each surviving bug in its source file.",
+        "A backend without any change is not measured again: its date links to the run that holds its report.",
         "",
         "## Where to write the next tests",
         "",
         ...details,
     ].join("\n"),
 );
+
+function measure(report) {
+    const files = Object.entries(report.files).map(([path, file]) => ({ path: shorten(path), ...count(file.mutants) }));
+    const total = sum(files);
+    const weakest = files
+        .filter((file) => file.survived + file.uncovered > 0)
+        .sort((a, b) => b.survived + b.uncovered - (a.survived + a.uncovered))
+        .slice(0, WEAKEST);
+    return { score: percent(total), total, weakest };
+}
 
 function findReport(directory) {
     if (!existsSync(directory)) return null;
