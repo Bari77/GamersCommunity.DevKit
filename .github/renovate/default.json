@@ -1,11 +1,12 @@
 {
     "$schema": "https://docs.renovatebot.com/renovate-schema.json",
     "description": "Shared Renovate preset for every GamersCommunity repository. Each repository extends it from its renovate.json.",
-    "extends": ["config:recommended", "group:all", ":disableDependencyDashboard"],
+    "extends": ["config:recommended", ":disableDependencyDashboard"],
     "timezone": "Europe/Paris",
     "schedule": ["* 0-8 * * 1"],
-    "prConcurrentLimit": 2,
-    "branchConcurrentLimit": 2,
+    "separateMajorMinor": true,
+    "prConcurrentLimit": 3,
+    "branchConcurrentLimit": 3,
     "prHourlyLimit": 0,
     "rebaseWhen": "conflicted",
     "rangeStrategy": "bump",
@@ -13,11 +14,20 @@
     "commitMessageAction": "Bump",
     "packageRules": [
         {
-            "description": "Weekly bump of external dependencies: one grouped PR, opened Monday morning, merged by hand.",
+            "description": "Weekly bump of external dependencies, opened Monday morning. Minor and patch updates share one PR that GitHub merges once CI is green.",
             "matchPackageNames": ["*"],
             "groupName": "external dependencies",
             "groupSlug": "external",
             "commitMessageTopic": "external dependencies",
+            "automerge": true,
+            "automergeType": "pr",
+            "platformAutomerge": true
+        },
+        {
+            "description": "Major external updates go to a separate weekly PR (renovate/major-external), merged by hand.",
+            "matchPackageNames": ["*"],
+            "matchUpdateTypes": ["major"],
+            "commitMessageTopic": "external dependencies (major)",
             "automerge": false
         },
         {
