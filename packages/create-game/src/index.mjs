@@ -122,7 +122,11 @@ export function rewriteTemplateContent(content, map, fileName = "") {
         return rewriteIdentityExceptLower(content, map);
     }
 
-    const protectedContent = protectFrameworkTemplate(content);
+    // Only the template stays out of the platform, and the slug is the one quoted identity written in kebab-case.
+    const registered = content
+        .replace('"GameRegistration": { "Enabled": false, ', '"GameRegistration": { ')
+        .replace(`"slug": "${SRC.lower}"`, `"slug": "${map.GameKebab}"`);
+    const protectedContent = protectFrameworkTemplate(registered);
     let out = rewriteIdentityExceptLower(protectedContent.out, map);
 
     const { GameKebab: kebab, GameCamel: camel, MicroserviceId: id, NetworkName: network } = map;

@@ -36,3 +36,14 @@ test("does not smash babel template in package-lock", () => {
     assert.match(out, /@babel\/template/);
     assert.match(out, /template-7\.29\.7/);
 });
+
+test("registers the new game under its kebab-case slug", () => {
+    assert.equal(
+        rewriteTemplateContent('"slug": "template", "title": "Template"', lol),
+        '"slug": "league-of-legends", "title": "LeagueOfLegends"',
+    );
+    assert.equal(
+        rewriteTemplateContent('"GameRegistration": { "Enabled": false, "FrontUrl": "http://localhost:4202" }', lol),
+        '"GameRegistration": { "FrontUrl": "http://localhost:4203" }',
+    );
+});
