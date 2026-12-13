@@ -1,9 +1,10 @@
 // Turns the Stryker JSON reports of every repository into one Markdown report, on stdout.
+// MATRIX holds the output of test-quality-repos.mjs.
 // Usage: node test-quality.mjs <reports folder> <previous scores.json> <scores.json to write>
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const REPOS = ["Core", "Gateway", "Platform", "Games.Template", "Games.LeagueOfLegends", "Games.WorldOfWarcraft"];
+const REPOS = JSON.parse(process.env.MATRIX).include.map(({ repo }) => repo);
 const WEAKEST = 5;
 
 const [folder, previousFile, scoresFile] = process.argv.slice(2);

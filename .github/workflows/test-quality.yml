@@ -22,21 +22,35 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  repositories:
+    name: Repositories
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.list.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: List the repositories with a Stryker configuration
+        id: list
+        run: |
+          matrix=$(node .github/scripts/test-quality-repos.mjs)
+          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+        env:
+          GH_TOKEN: ${{ github.token }}
+
   mutate:
+    needs: repositories
     name: ${{ matrix.repo }}
     runs-on: ubuntu-latest
     timeout-minutes: 350
     strategy:
       # One repository that breaks must not hide the others.
       fail-fast: false
-      matrix:
-        include:
-          - { repo: Core, tests: GamersCommunity.Core.Tests }
-          - { repo: Gateway, tests: Gateway.Tests }
-          - { repo: Platform, tests: Platform.Tests }
-          - { repo: Games.Template, tests: Template.Tests }
-          - { repo: Games.LeagueOfLegends, tests: LeagueOfLegends.Tests }
-          - { repo: Games.WorldOfWarcraft, tests: WorldOfWarcraft.Tests }
+      matrix: ${{ fromJSON(needs.repositories.outputs.matrix) }}
     services:
       rabbitmq:
         image: rabbitmq:3.13-alpine
@@ -94,8 +108,8 @@ jobs:
 
   report:
     name: Report
-    needs: mutate
-    if: ${{ !cancelled() }}
+    needs: [repositories, mutate]
+    if: ${{ !cancelled() && needs.repositories.result == 'success' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -120,6 +134,8 @@ jobs:
 
       - name: Write the report
         run: node .github/scripts/test-quality.mjs current previous/scores.json scores.json >> "$GITHUB_STEP_SUMMARY"
+        env:
+          MATRIX: ${{ needs.repositories.outputs.matrix }}
 
       # A quick check on a few files says nothing about the trend.
       - uses: actions/upload-artifact@v4
