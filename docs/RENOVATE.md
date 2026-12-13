@@ -11,9 +11,13 @@ the GitHub Packages credentials are in [`.github/renovate/config.js`](../.github
 | --------------------------------------------------------------------------------- | ------------------------------------ | ---------------------------------------------- |
 | **Bump external dependencies** (minor and patch, one PR)                          | Monday early morning (Europe/Paris)  | Automatic (GitHub auto-merge) once CI is green |
 | **Bump external dependencies (major)** (one PR)                                   | Monday early morning (Europe/Paris)  | By hand                                        |
+| **Bump Angular** (`@angular/*`)                                                   | Monday early morning (Europe/Paris)  | By hand, in every front together               |
 | **Bump GamersCommunity packages** (`GamersCommunity.*` NuGet, `@bari77/gc-*` npm) | Right after a Core or DevKit release | Automatic (GitHub auto-merge) once CI is green |
 
-At most three Renovate PRs are open per repository: one of each kind. An open PR is only rebased when it
+Angular is never merged automatically: the shell and the games share one copy of it at runtime, so a game whose
+version differs from the shell's renders an empty page. Merge its PRs in Platform and in every game, then deploy them together.
+
+At most five Renovate PRs are open per repository. An open PR is only rebased when it
 has conflicts, so CI does not run again on every push to `main`. There is no dependency dashboard issue.
 A repository without CI (Local) has no check for GitHub to wait on, so its PRs stay open until merged by hand.
 

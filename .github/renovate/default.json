@@ -5,8 +5,8 @@
     "timezone": "Europe/Paris",
     "schedule": ["* 0-8 * * 1"],
     "separateMajorMinor": true,
-    "prConcurrentLimit": 3,
-    "branchConcurrentLimit": 3,
+    "prConcurrentLimit": 5,
+    "branchConcurrentLimit": 5,
     "prHourlyLimit": 0,
     "rebaseWhen": "conflicted",
     "rangeStrategy": "bump",
@@ -28,6 +28,14 @@
             "matchPackageNames": ["*"],
             "matchUpdateTypes": ["major"],
             "commitMessageTopic": "external dependencies (major)",
+            "automerge": false
+        },
+        {
+            "description": "Angular is shared between the shell and the games, which must all declare the same version: one PR of its own per repository, merged by hand in all of them together.",
+            "matchPackageNames": ["@angular/**"],
+            "groupName": "Angular",
+            "groupSlug": "angular",
+            "commitMessageTopic": "Angular",
             "automerge": false
         },
         {
