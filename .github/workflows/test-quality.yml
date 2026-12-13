@@ -1,0 +1,128 @@
+name: Test quality
+
+# Every Sunday, Stryker.NET injects small bugs in each backend and counts the ones its tests catch.
+# The summary of the run is the report to read on Monday morning. Never part of the CI of a push: it takes hours.
+on:
+  schedule:
+    - cron: "0 3 * * 0"
+  workflow_dispatch:
+    inputs:
+      files:
+        description: "Only these files, for a quick check of the workflow (example: **/HealthService.cs)"
+        required: false
+
+permissions:
+  contents: read
+  packages: read
+  # Reads the report of the previous week, to show the trend.
+  actions: read
+
+concurrency:
+  group: test-quality
+  cancel-in-progress: true
+
+jobs:
+  mutate:
+    name: ${{ matrix.repo }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      # One repository that breaks must not hide the others.
+      fail-fast: false
+      matrix:
+        include:
+          - { repo: Core, tests: GamersCommunity.Core.Tests }
+          - { repo: Gateway, tests: Gateway.Tests }
+          - { repo: Platform, tests: Platform.Tests }
+          - { repo: Games.Template, tests: Template.Tests }
+          - { repo: Games.LeagueOfLegends, tests: LeagueOfLegends.Tests }
+          - { repo: Games.WorldOfWarcraft, tests: WorldOfWarcraft.Tests }
+    services:
+      rabbitmq:
+        image: rabbitmq:3.13-alpine
+        ports:
+          - 5672:5672
+        options: >-
+          --health-cmd "rabbitmq-diagnostics -q check_port_connectivity"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+      mssql:
+        image: mcr.microsoft.com/mssql/server:2022-latest
+        env:
+          ACCEPT_EULA: "Y"
+          MSSQL_PID: Developer
+          MSSQL_SA_PASSWORD: Throwaway_ci_1
+        ports:
+          - 1433:1433
+        options: >-
+          --health-cmd "/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P Throwaway_ci_1 -Q 'SELECT 1' -b"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/GamersCommunity.${{ matrix.repo }}
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Authenticate GitHub Packages (NuGet)
+        run: |
+          dotnet nuget update source github \
+            --username "${{ github.actor }}" \
+            --password "${{ secrets.PACKAGES_READ_TOKEN || secrets.GITHUB_TOKEN }}" \
+            --store-password-in-clear-text \
+            --configfile nuget.config
+
+      - name: Run Stryker
+        working-directory: ${{ matrix.tests }}
+        run: |
+          dotnet tool restore
+          dotnet stryker --output "$RUNNER_TEMP/stryker" --reporter json --reporter html --reporter dots ${FILES:+--mutate "$FILES"}
+        env:
+          FILES: ${{ inputs.files }}
+          RABBITMQ_TEST_HOST: localhost
+          SQL_TEST_CONNECTION: Server=localhost,1433;User Id=sa;Password=Throwaway_ci_1;TrustServerCertificate=True;Encrypt=True
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stryker-${{ matrix.repo }}
+          path: ${{ runner.temp }}/stryker/reports
+
+  report:
+    name: Report
+    needs: mutate
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: stryker-*
+          path: current
+
+      - name: Find the previous report
+        run: |
+          id=$(gh run list --workflow test-quality.yml --status completed --limit 20 --json databaseId \
+            --jq "map(select(.databaseId != ${{ github.run_id }}))[].databaseId" \
+            | while read -r run; do gh run download "$run" --name test-quality --dir previous 2>/dev/null && echo "$run" && break; done)
+          echo "Compared with run: ${id:-none}"
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - name: Write the report
+        run: node .github/scripts/test-quality.mjs current previous/scores.json scores.json >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: test-quality
+          path: scores.json
+          retention-days: 90
