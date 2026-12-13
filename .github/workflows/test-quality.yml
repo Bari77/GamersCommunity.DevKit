@@ -121,7 +121,9 @@ jobs:
       - name: Write the report
         run: node .github/scripts/test-quality.mjs current previous/scores.json scores.json >> "$GITHUB_STEP_SUMMARY"
 
+      # A quick check on a few files says nothing about the trend.
       - uses: actions/upload-artifact@v4
+        if: ${{ !inputs.files }}
         with:
           name: test-quality
           path: scores.json
