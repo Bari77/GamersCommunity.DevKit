@@ -127,7 +127,7 @@ jobs:
         run: |
           id=$(gh run list --workflow test-quality.yml --status completed --limit 20 --json databaseId \
             --jq "map(select(.databaseId != ${{ github.run_id }}))[].databaseId" \
-            | while read -r run; do gh run download "$run" --name test-quality --dir previous 2>/dev/null && echo "$run" && break; done)
+            | while read -r run; do gh run download "$run" --name test-quality --dir previous 2>/dev/null && echo "$run" && break; done) || true # None yet on the first run.
           echo "Compared with run: ${id:-none}"
         env:
           GH_TOKEN: ${{ github.token }}
