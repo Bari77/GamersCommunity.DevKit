@@ -2,8 +2,8 @@
 
 One self-hosted Renovate run, in [`.github/workflows/renovate.yml`](../.github/workflows/renovate.yml),
 updates every GamersCommunity repository. Each repository has a `renovate.json` that extends the shared
-preset [`.github/renovate/default.json`](../.github/renovate/default.json); the list of repositories and
-the GitHub Packages credentials are in [`.github/renovate/config.js`](../.github/renovate/config.js).
+preset [`.github/renovate/default.json`](../.github/renovate/default.json); the discovery of the repositories
+and the GitHub Packages credentials are in [`.github/renovate/config.js`](../.github/renovate/config.js).
 
 ## What each repository receives
 
@@ -39,7 +39,8 @@ A repository without CI (Local) has no check for GitHub to wait on, so its PRs s
 
 ## Adding a repository
 
-Add it to `repositories` in `config.js` and commit a `renovate.json` to it:
+Commit a `renovate.json` to it. Renovate finds every `GamersCommunity.*` repository that has one, so there is no list to
+maintain, and deleting a repository needs no clean-up here. A game created from the template already has the file.
 
 ```json
 {

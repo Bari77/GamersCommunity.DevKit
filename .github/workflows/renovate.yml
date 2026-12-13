@@ -1,6 +1,6 @@
 name: Renovate
 
-# One self-hosted Renovate run updates every GamersCommunity repository (list in .github/renovate/config.js).
+# One self-hosted Renovate run updates every GamersCommunity repository that has a renovate.json.
 # - Monday early morning: the weekly grouped PR for external dependencies.
 # - After a DevKit release (workflow_run) or a Core release (repository_dispatch sent by Core's release.yml):
 #   the GamersCommunity packages PR, which GitHub merges once CI is green.

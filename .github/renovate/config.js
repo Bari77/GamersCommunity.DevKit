@@ -6,16 +6,9 @@ module.exports = {
     platform: "github",
     onboarding: false,
     requireConfig: "required",
-    repositories: [
-        "Bari77/GamersCommunity.Core",
-        "Bari77/GamersCommunity.DevKit",
-        "Bari77/GamersCommunity.Gateway",
-        "Bari77/GamersCommunity.Platform",
-        "Bari77/GamersCommunity.Local",
-        "Bari77/GamersCommunity.Games.Template",
-        "Bari77/GamersCommunity.Games.WorldOfWarcraft",
-        "Bari77/GamersCommunity.Games.LeagueOfLegends",
-    ],
+    // No list to maintain: a repository is updated as soon as it has a renovate.json, as every game created from the template.
+    autodiscover: true,
+    autodiscoverFilter: ["Bari77/GamersCommunity.*"],
     // GitHub Packages needs a token even to read: @bari77/gc-* (npm) and GamersCommunity.* (NuGet).
     hostRules: [
         { hostType: "npm", matchHost: "npm.pkg.github.com", token },
