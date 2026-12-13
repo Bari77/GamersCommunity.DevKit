@@ -131,6 +131,21 @@ test("DOMPurify still removes what rich content must not render", async (t) => {
     );
 });
 
+test("The grid places the widgets side by side", async (t) => {
+    const page = await open(t, "widgets/workspace");
+    const widgets = page.locator("gc-widget-workspace gridster-item");
+    await page.getByText("Ma chaîne").first().waitFor();
+
+    const [notes, links, twitch] = await Promise.all([0, 1, 2].map((index) => widgets.nth(index).boundingBox()));
+
+    // Columns 0 to 5 and 6 to 11, on the same row, then one right below.
+    assert.equal(notes.y, links.y);
+    assert.ok(links.x >= notes.x + notes.width, "The second widget is not on the right of the first one");
+    assert.ok(Math.abs(notes.width - links.width) < 1, "Two widgets of 6 columns do not have the same width");
+    assert.ok(notes.height > links.height, "5 rows are not higher than 3");
+    assert.ok(twitch.y >= links.y + links.height, "The third widget is not below the second one");
+});
+
 test("A workspace is edited, saved and kept", async (t) => {
     const page = await open(t, "widgets/workspace");
     const workspace = page.locator("gc-widget-workspace").first();
