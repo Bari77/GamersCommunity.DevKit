@@ -1,0 +1,158 @@
+name: Docker release
+
+# Reusable: every deployable GamersCommunity repository (Gateway, Platform, each game) calls it on a
+# staging/x.y.z or release/x.y.z tag. It names no repository and no game: the caller lists its images.
+#
+#   staging/1.4.0 → <registry>/gamerscommunity/<name>:1.4.0-staging and :staging
+#   release/1.4.0 → <registry>/gamerscommunity/<name>:1.4.0 and :latest
+#
+# Each image is built for its environment (APP_ENV=staging|prod): fronts carry the API URL in their build.
+# See docs/DEPLOYMENT.md.
+
+on:
+  workflow_call:
+    inputs:
+      registry:
+        description: Container registry, optionally with a path (the caller's vars.REGISTRY)
+        required: true
+        type: string
+      images:
+        description: 'JSON array of {"name", "dockerfile", "context"}; context defaults to the repository root'
+        required: true
+        type: string
+      environment:
+        description: workflow_dispatch channel (staging or release); empty on a tag push
+        required: false
+        type: string
+        default: ""
+      version:
+        description: workflow_dispatch version (x.y.z); empty on a tag push
+        required: false
+        type: string
+        default: ""
+    secrets:
+      REGISTRY_USERNAME:
+        required: true
+      REGISTRY_PASSWORD:
+        required: true
+      PACKAGES_READ_TOKEN:
+        required: false
+
+jobs:
+  resolve:
+    name: Resolve tag
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.resolve.outputs.version }}
+      environment: ${{ steps.resolve.outputs.environment }}
+      app_env: ${{ steps.resolve.outputs.app_env }}
+      version_tag: ${{ steps.resolve.outputs.version_tag }}
+      moving_tag: ${{ steps.resolve.outputs.moving_tag }}
+    steps:
+      - name: Parse staging|release/x.y.z
+        id: resolve
+        shell: bash
+        env:
+          DISPATCH_ENV: ${{ inputs.environment }}
+          DISPATCH_VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+
+          if [ -n "$DISPATCH_ENV" ] && [ -n "$DISPATCH_VERSION" ]; then
+            ENV="$DISPATCH_ENV"
+            VERSION="$DISPATCH_VERSION"
+          else
+            ENV="${GITHUB_REF_NAME%%/*}"
+            VERSION="${GITHUB_REF_NAME#*/}"
+          fi
+
+          if [ "$ENV" != "staging" ] && [ "$ENV" != "release" ]; then
+            echo "Invalid channel '$ENV' (expected a staging/x.y.z or release/x.y.z tag)" >&2
+            exit 1
+          fi
+
+          if ! echo "$VERSION" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'; then
+            echo "Invalid version '$VERSION' (expected x.y.z)" >&2
+            exit 1
+          fi
+
+          if [ "$ENV" = "release" ]; then
+            APP_ENV="prod"; VERSION_TAG="$VERSION"; MOVING_TAG="latest"
+          else
+            APP_ENV="staging"; VERSION_TAG="$VERSION-staging"; MOVING_TAG="staging"
+          fi
+
+          {
+            echo "version=$VERSION"
+            echo "environment=$ENV"
+            echo "app_env=$APP_ENV"
+            echo "version_tag=$VERSION_TAG"
+            echo "moving_tag=$MOVING_TAG"
+          } >> "$GITHUB_OUTPUT"
+          echo "Resolved $ENV $VERSION (APP_ENV=$APP_ENV, tags $VERSION_TAG + $MOVING_TAG)"
+
+  publish:
+    name: ${{ matrix.image.name }}
+    needs: resolve
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: read
+    strategy:
+      fail-fast: false
+      matrix:
+        image: ${{ fromJSON(inputs.images) }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Image name
+        shell: bash
+        env:
+          REGISTRY: ${{ inputs.registry }}
+          NAME: ${{ matrix.image.name }}
+        run: |
+          echo "REGISTRY_HOST=${REGISTRY%%/*}" >> "$GITHUB_ENV"
+          echo "IMAGE=${REGISTRY%/}/gamerscommunity/${NAME}" >> "$GITHUB_ENV"
+
+      - uses: docker/setup-buildx-action@v3
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY_HOST }}
+          username: ${{ secrets.REGISTRY_USERNAME }}
+          password: ${{ secrets.REGISTRY_PASSWORD }}
+
+      # GitHub Packages (Core NuGet, @bari77 npm) are read through a build secret: it never lands in a layer.
+      - name: Build and push
+        uses: docker/build-push-action@v6
+        with:
+          context: ${{ matrix.image.context || '.' }}
+          file: ${{ matrix.image.dockerfile }}
+          push: true
+          build-args: |
+            APP_ENV=${{ needs.resolve.outputs.app_env }}
+            VERSION=${{ needs.resolve.outputs.version }}
+          secrets: |
+            github_token=${{ secrets.PACKAGES_READ_TOKEN || github.token }}
+          labels: |
+            org.opencontainers.image.version=${{ needs.resolve.outputs.version }}
+            org.opencontainers.image.revision=${{ github.sha }}
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+          tags: |
+            ${{ env.IMAGE }}:${{ needs.resolve.outputs.version_tag }}
+            ${{ env.IMAGE }}:${{ needs.resolve.outputs.moving_tag }}
+
+      - name: Summary
+        shell: bash
+        env:
+          APP_ENV: ${{ needs.resolve.outputs.app_env }}
+          VERSION_TAG: ${{ needs.resolve.outputs.version_tag }}
+          MOVING_TAG: ${{ needs.resolve.outputs.moving_tag }}
+        run: |
+          {
+            echo "### ${IMAGE##*/}"
+            echo "- **Environment:** ${APP_ENV}"
+            echo "- **Image:** \`${IMAGE}:${VERSION_TAG}\` and \`:${MOVING_TAG}\`"
+            echo "- **Ref:** \`${GITHUB_REF_NAME}\`"
+            echo "- **Commit:** \`${GITHUB_SHA}\`"
+          } >> "$GITHUB_STEP_SUMMARY"
