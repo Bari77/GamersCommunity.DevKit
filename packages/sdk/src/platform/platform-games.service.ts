@@ -2,6 +2,7 @@ import { HttpClient } from "@angular/common/http";
 import { inject, Injectable } from "@angular/core";
 import { catchError, forkJoin, map, Observable, of, switchMap, timeout } from "rxjs";
 import { GC_ENVIRONMENT } from "../env/tokens";
+import { toLocalizedLogoUrl } from "./game-front-url";
 import { PlatformGameDto } from "./platform-game.dto";
 import { PlayerResolveDto } from "./player-resolve.dto";
 import { GatewayAvailabilityDto } from "./gateway-availability.dto";
@@ -79,7 +80,7 @@ export class PlatformGamesService {
             id: dto.id,
             title: dto.title,
             url: dto.urlValue.startsWith("/") ? dto.urlValue : `/${dto.urlValue}`,
-            iconUrl: `${this.env.assetsBaseUrl}/Icons/Games/${dto.picture}.png`,
+            iconUrl: toLocalizedLogoUrl(dto.logoUrl, dto.front.url),
             playerPublicId: null,
             available: true,
         };

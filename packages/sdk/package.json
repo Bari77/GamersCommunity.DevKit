@@ -12,7 +12,8 @@
         "src"
     ],
     "scripts": {
-        "build": "tsc -p tsconfig.json --noEmit"
+        "build": "tsc -p tsconfig.json --noEmit",
+        "test": "node --test \"test/*.test.mjs\""
     },
     "publishConfig": {
         "registry": "https://npm.pkg.github.com"

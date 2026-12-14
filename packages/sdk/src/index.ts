@@ -36,6 +36,7 @@ export type { PlayerMediaGalleryItem } from "./media/player-media-gallery-item.m
 export { PlayerMediaService } from "./media/player-media.service";
 export { PlayerMediaStore } from "./media/player-media.store";
 export { PlayerMediaStores } from "./media/player-media-stores";
+export { toLocalizedFrontUrl, toLocalizedLogoUrl } from "./platform/game-front-url";
 export { PlatformGamesService } from "./platform/platform-games.service";
 export type { PlatformGame } from "./platform/platform-game.model";
 export { PlatformSessionService } from "./platform/platform-session.service";
