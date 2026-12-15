@@ -170,6 +170,11 @@
     &:not(:has(*)) {
         display: none;
     }
+
+    /* One line would cut the last pills off on a phone: they wrap there instead. */
+    @media (max-width: 575px) {
+        flex-wrap: wrap;
+    }
 }
 
 /* Projected [rowFacts] is a single wrapper; flatten it so pills share this flex row. */

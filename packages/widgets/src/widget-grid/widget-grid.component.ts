@@ -127,6 +127,13 @@ export class WidgetGridComponent {
     protected readonly videosType = GC_VIDEOS_WIDGET;
     protected readonly items = signal<GridWidget[]>([]);
     protected readonly twitchDraft = signal("");
+    /**
+     * Widgets from top-left to bottom-right. Gridster positions them itself on a wide screen, but
+     * under its mobile breakpoint it stacks them in DOM order, which must then follow the layout.
+     */
+    protected readonly readingOrder = computed(() =>
+        [...this.items()].sort((a, b) => (a.y ?? 0) - (b.y ?? 0) || (a.x ?? 0) - (b.x ?? 0)),
+    );
 
     protected readonly options = computed<GridsterConfig>(() => {
         const editing = this.editing();
@@ -138,6 +145,11 @@ export class WidgetGridComponent {
             // Gridster computes its own height from rows; width is clamped to the viewport below.
             setGridSize: true,
             disableScrollHorizontal: true,
+            // Stacked on a phone, a widget keeps the height its rows give it on a wide screen;
+            // gridster's default scales it by width over columns, which turned a narrow text
+            // widget into a column several screens tall.
+            mobileBreakpoint: 640,
+            keepFixedHeightInMobile: true,
             fixedRowHeight: this.rowHeight(),
             margin: this.gap(),
             outerMargin: false,
