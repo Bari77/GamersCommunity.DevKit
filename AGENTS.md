@@ -12,4 +12,4 @@ Shared module: [`AgentKit/`](AgentKit/) → [GamersCommunity.AgentKit](https://g
 - Shared Angular packages (`gc-ui`, `gc-widgets`, `gc-sdk`, …), CLI, DevGateway image, and kit docs live here.
 - Consumers must use **published** lockstep `@bari77/*` versions — never instruct `file:` / local `dist`.
 - Package architecture / federation / release details: `docs/` in this repo (not AgentKit).
-- After AgentKit submodule updates: `./AgentKit/scripts/Sync-CursorRules.ps1`.
+- After AgentKit submodule updates: `node AgentKit/scripts/sync-claude.mjs`.

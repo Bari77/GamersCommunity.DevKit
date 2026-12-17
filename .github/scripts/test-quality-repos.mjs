@@ -12,7 +12,7 @@ const PREFIX = "GamersCommunity.";
 const CONFIG = /^([^/]+)\/stryker-config\.json$/;
 
 // What the score of a backend does not depend on.
-const UNRELATED = /^(docs|\.github|\.cursor|\.vscode|[^/]+\.Front)\/|\.md$/;
+const UNRELATED = /^(docs|\.github|\.claude|\.cursor|\.vscode|[^/]+\.Front)\/|\.md$/;
 
 const [previousFile, planFile] = process.argv.slice(2);
 const previous = existsSync(previousFile) ? JSON.parse(readFileSync(previousFile, "utf8")) : {};
