@@ -1,0 +1,22 @@
+@if (editing()) {
+    <div class="gc-presentation__form">
+        <gc-rich-editor
+            [value]="draft()"
+            (valueChange)="draft.set($event)"
+            [maxLength]="4000"
+            [placeholder]="resolvedLabels().placeholder"
+        />
+        <div class="gc-presentation__actions">
+            <button nbButton ghost size="small" status="basic" (click)="cancel.emit()">
+                {{ resolvedLabels().cancel }}
+            </button>
+            <button nbButton size="small" status="primary" [disabled]="saving()" (click)="submit()">
+                {{ resolvedLabels().save }}
+            </button>
+        </div>
+    </div>
+} @else if (text()) {
+    <gc-rich-content class="gc-presentation__text" [html]="text() ?? ''" />
+} @else {
+    <p class="gc-presentation__empty">{{ resolvedLabels().empty }}</p>
+}

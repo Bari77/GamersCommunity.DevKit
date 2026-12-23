@@ -276,6 +276,16 @@ export const docsSections: DocsSection[] = [
                 load: () => import("./pages/widgets/lfg-chat-page.component").then((m) => m.LfgChatPageComponent),
             },
             {
+                path: "player-sheet",
+                label: "Player sheet",
+                selector: "gc-player-sheet",
+                summary: "Fiche joueur complète : en-tête, pages, édition et widgets du jeu projetés.",
+                symbols: ["PlayerSheetComponent", "PlayerSheetWidgetsDirective", "PlayerHeroComponent"],
+                typeSymbols: ["PlayerSheetApi", "PlayerSheetLabels", "PlayerHeroLabels"],
+                load: () =>
+                    import("./pages/widgets/player-sheet-page.component").then((m) => m.PlayerSheetPageComponent),
+            },
+            {
                 path: "player-media",
                 label: "Player media",
                 selector: "gc-player-media-manager",

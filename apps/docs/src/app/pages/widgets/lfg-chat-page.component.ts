@@ -15,19 +15,30 @@ import { PageComponent } from "../../shared/page.component";
 export class LfgChatPageComponent {
     protected readonly usageSnippet = `<gc-lfg-chat
     [title]="title()"
-    [messages]="viewMessages()"
-    [loading]="store.loading()"
+    [messages]="store.viewMessages()"
+    [loading]="store.waiting()"
     [hasMore]="store.hasMore()"
     [isLive]="realtime.isLive()"
-    [composerState]="composerState()"
+    [composerState]="store.composerState()"
     [labels]="labels"
     (send)="store.send($event)"
     (requestOlder)="store.loadOlder()"
-    (selectPoster)="store.selectTeam($event)"
+    (selectPoster)="store.selectPoster($event)"
 >
     <ng-template gcLfgChatLeading let-message>…</ng-template>
     <app-create-sheet-wall gcLfgChatNeedsSheet variant="inline" [message]="sheetWallMessage" />
 </gc-lfg-chat>`;
+
+    protected readonly storeSnippet = `@Injectable()
+export class LfgChatStore extends GcLfgChatStore<LfgMessage, CreateLfgMessageRequestDto> {
+    protected readonly ads = inject(LfgChatService);
+    protected readonly realtime = inject(LfgRealtimeService);
+    protected readonly groupKind = "team";
+
+    protected listPosters(): Promise<LfgChatPosterOption[]> { … }
+    protected createRequest(body: string, teamPublicId: string | null): CreateLfgMessageRequestDto { … }
+    protected present(ad: LfgMessage): Pick<LfgChatMessage, "avatarUrl" | "senderLink"> { … }
+}`;
 
     protected readonly typesSnippet = `export type LfgChatComposerState =
   | 'muted' | 'noPoster' | 'cooldown' | 'ready'
