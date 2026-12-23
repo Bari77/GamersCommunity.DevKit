@@ -1,0 +1,58 @@
+:host {
+    display: block;
+}
+
+.gc-player-sheet {
+    width: 100%;
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 1.5rem 1rem 3rem;
+
+    --gc-widget-border: rgba(255, 255, 255, 0.1);
+    --gc-widget-background: var(--gc-surface-2);
+    --gc-widget-danger: #ff3d71;
+    --gc-widget-hover: rgba(255, 255, 255, 0.06);
+}
+
+.gc-player-sheet gc-widget-workspace {
+    display: block;
+    width: 100%;
+}
+
+.gc-player-sheet__hero-skeleton {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.75rem;
+    margin-bottom: 1.25rem;
+    padding: 1.1rem 1.35rem;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 1rem;
+    background: var(--gc-surface-2, rgba(255, 255, 255, 0.04));
+    pointer-events: none;
+}
+
+.gc-player-sheet__hero-part {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.gc-player-sheet__hero-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.gc-player-sheet__workspace-skeleton {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    pointer-events: none;
+}
+
+.gc-player-sheet__error {
+    margin: 0 0 0.75rem;
+    font-size: 0.85rem;
+    color: var(--color-danger-default, #ff3d71);
+}

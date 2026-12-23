@@ -1,0 +1,320 @@
+// Search page of a game: header, filters, tabs, and the frame of the result cards. Each game styles
+// what is inside its cards, whose color is `--hit-accent`.
+//
+// Use it from the stylesheet of the page, so that the classes stay scoped to it:
+//   @use "@gamerscommunity-dev/gc-theme/search";
+
+.search__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.search__title {
+    margin: 0;
+    font-size: 1.4rem;
+}
+
+.search__subtitle {
+    margin: 0.35rem 0 0;
+    color: var(--text-hint-color);
+    font-size: 0.85rem;
+}
+
+.search__form {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.search__submit,
+.search__clear,
+.search__more,
+.search__tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.search__submit nb-icon,
+.search__clear nb-icon,
+.search__more nb-icon,
+.search__tab nb-icon {
+    font-size: 1.05rem;
+}
+
+.search__term {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.search__filters {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 0.85rem;
+    padding: 0.65rem;
+    border: 1px solid color-mix(in srgb, var(--gc-accent, currentColor) 28%, transparent);
+    border-radius: 0.7rem;
+    background: linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--gc-accent, currentColor) 10%, transparent),
+        transparent 72%
+    );
+}
+
+.search__row {
+    container-type: inline-size;
+    container-name: search-row;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.search__row + .search__row {
+    padding-top: 0.55rem;
+    border-top: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+}
+
+.search__field {
+    flex: 0 0 12rem;
+    width: 12rem;
+    max-width: 100%;
+    min-width: 0;
+}
+
+.search__actions {
+    display: grid;
+    grid-template-columns: auto auto;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.search__actions .search__more,
+.search__actions .search__clear {
+    margin: 0;
+}
+
+.search__clear--idle {
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.search__moreCount {
+    display: inline-grid;
+    place-items: center;
+    min-width: 1.15rem;
+    height: 1.15rem;
+    padding: 0 0.25rem;
+    border-radius: 999px;
+    background: var(--gc-accent, currentColor);
+    color: #081018;
+    font-size: 0.68rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+/* Four filters plus both action buttons still share one line, at the same width on every row. */
+@container search-row (max-width: 66rem) {
+    .search__field {
+        flex-basis: 10.25rem;
+        width: 10.25rem;
+    }
+}
+
+@media (max-width: 720px) {
+    .search__field {
+        flex-basis: calc(50% - 0.25rem);
+        width: auto;
+    }
+}
+
+.search__field nb-icon[nbPrefix] {
+    color: var(--text-hint-color);
+}
+
+.search__field--set nb-icon[nbPrefix] {
+    color: var(--gc-accent, currentColor);
+}
+
+.gc-select-option nb-icon {
+    font-size: 1.05rem;
+}
+
+.search__tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-bottom: 0.85rem;
+}
+
+.search__applications {
+    margin-top: 1rem;
+    padding: 0.75rem 1rem;
+    border-radius: 0.75rem;
+    background: color-mix(in srgb, currentColor 5%, transparent);
+    border-left: 3px solid var(--gc-accent);
+}
+
+.search__applicationsTitle {
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+.search__applications ul {
+    display: grid;
+    gap: 0.25rem;
+    margin: 0.4rem 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.85rem;
+}
+
+.search__applications a {
+    color: inherit;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.search__applications a:hover,
+.search__applications a:focus-visible {
+    text-decoration: underline;
+}
+
+.search__applicationsWith {
+    opacity: 0.7;
+}
+
+.search__group {
+    margin-top: 1.5rem;
+}
+
+.search__groupHead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.search__groupTitle {
+    margin: 0;
+    font-size: 1rem;
+}
+
+.search__results {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+    gap: 0.85rem;
+    margin: 0.65rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.search-hit {
+    --hit-accent: var(--game-accent);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    min-height: 7.5rem;
+    padding: 0.9rem 0.95rem 0.85rem 1.15rem;
+    overflow: hidden;
+    border-radius: 0.75rem;
+    background:
+        linear-gradient(160deg, color-mix(in srgb, var(--hit-accent) 14%, transparent), transparent 42%),
+        var(--gc-surface-2, rgb(255 255 255 / 4%));
+    border: 1px solid rgb(255 255 255 / 8%);
+    transition:
+        transform 0.15s ease,
+        border-color 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+.search-hit::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 3px;
+    background: var(--hit-accent);
+    box-shadow: 0 0 12px color-mix(in srgb, var(--hit-accent) 70%, transparent);
+}
+
+.search-hit:hover,
+.search-hit:focus-within {
+    transform: translateY(-2px);
+    border-color: color-mix(in srgb, var(--hit-accent) 45%, transparent);
+    box-shadow: 0 10px 24px -16px color-mix(in srgb, var(--hit-accent) 80%, transparent);
+}
+
+.search-hit--skeleton {
+    pointer-events: none;
+}
+
+.search-hit__cover {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+}
+
+.search-hit__cover:focus-visible {
+    outline: 2px solid var(--hit-accent);
+    outline-offset: -2px;
+}
+
+.search-hit__head {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+}
+
+.search-hit__who {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
+.search-hit__name {
+    color: var(--hit-accent);
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.35;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.search-hit__facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.search-hit__facts li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.12rem 0.5rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    background: rgb(255 255 255 / 6%);
+}
+
+.search__empty {
+    margin: 1.5rem 0 0;
+    color: var(--text-hint-color);
+}
+
+.search__loadMore {
+    display: flex;
+    justify-content: center;
+    margin-top: 1.25rem;
+}

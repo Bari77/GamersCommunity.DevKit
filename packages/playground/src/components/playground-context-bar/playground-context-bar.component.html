@@ -1,0 +1,36 @@
+<gc-breadcrumb [rootLabel]="text().home" [rootLink]="homeLink()" />
+
+<div class="context-bar__game">
+    @if (gameNav().length > 0) {
+        <nav class="context-bar__nav" [attr.aria-label]="text().sections">
+            @for (link of gameNav(); track link.label) {
+                <a
+                    class="context-bar__link"
+                    [class.context-bar__link--active]="linkActive(link)"
+                    [routerLink]="link.path"
+                    [queryParams]="link.queryParams"
+                >
+                    {{ link.label }}
+                </a>
+            }
+        </nav>
+    }
+
+    @if (gameSearch(); as search) {
+        <form class="context-bar__search" (ngSubmit)="submit()">
+            <nb-form-field>
+                <nb-icon nbPrefix icon="search-outline" />
+                <input
+                    nbInput
+                    fieldSize="small"
+                    type="search"
+                    [placeholder]="search.label"
+                    [attr.aria-label]="search.label"
+                    [ngModel]="term()"
+                    (ngModelChange)="term.set($event)"
+                    [ngModelOptions]="{ standalone: true }"
+                />
+            </nb-form-field>
+        </form>
+    }
+</div>

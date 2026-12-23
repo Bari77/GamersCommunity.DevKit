@@ -1,0 +1,24 @@
+:host {
+    display: block;
+}
+
+.gc-presentation__text {
+    margin: 0;
+}
+
+.gc-presentation__empty {
+    margin: 0;
+    opacity: 0.65;
+}
+
+.gc-presentation__form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.gc-presentation__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.25rem;
+}

@@ -1,0 +1,42 @@
+<gcd-page lead="Fiche joueur complète d'un jeu : en-tête, pages, mode édition, enregistrement et widgets projetés.">
+    <p>
+        Le remote garde ce qui lui est propre : son service, son catalogue de widgets, ses libellés et ses couleurs.
+        <code>gc-player-sheet</code>
+        charge la fiche, affiche l'en-tête
+        <code>gc-player-hero</code>
+        , gère les pages et enregistre la disposition comme les champs.
+    </p>
+
+    <div class="gcd-note">
+        <p>
+            Le jeu courant et la liste des autres jeux viennent du kernel
+            <code>&#64;gamerscommunity-dev/gc-sdk</code>
+            : pas de démo live dans la doc, branchez-la depuis un remote.
+        </p>
+    </div>
+
+    <h2>Usage</h2>
+
+    <p>
+        Les widgets du jeu se déclarent dans un
+        <code>ng-template [gcPlayerSheetWidgets]</code>
+        , qui reçoit la même api que la fiche : c'est elle qui type
+        <code>player</code>
+        et
+        <code>saveField</code>
+        .
+    </p>
+
+    <gcd-code language="html" [code]="usageSnippet" />
+
+    <h2>API</h2>
+
+    <gcd-api heading="Entrées" [rows]="inputs" />
+    <gcd-api heading="Variables du template" [rows]="context" [showDefault]="false" />
+
+    <h2>Couleurs</h2>
+
+    <p>À poser sur l'hôte de la page du jeu.</p>
+
+    <gcd-code language="scss" [code]="stylesSnippet" />
+</gcd-page>

@@ -23,6 +23,9 @@
         "type": "git",
         "url": "https://github.com/GamersCommunity-Dev/DevKit.git"
     },
+    "dependencies": {
+        "@microsoft/signalr": "^10.0.11"
+    },
     "peerDependencies": {
         "@angular/common": "^21.0.0",
         "@angular/core": "^21.0.0",

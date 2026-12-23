@@ -44,6 +44,22 @@
 
     <gcd-code language="html" [code]="usageSnippet" />
 
+    <h2>Store et temps réel</h2>
+
+    <p>
+        <code>LfgAd</code>
+        ,
+        <code>LfgAdsService</code>
+        ,
+        <code>LfgRealtimeService</code>
+        et
+        <code>LfgChatStore</code>
+        portent la pagination, le direct, l'attente entre deux messages, la suppression et le signalement. Un jeu les
+        étend et ne décrit que ses annonces : champs, auteurs possibles, avatar et lien.
+    </p>
+
+    <gcd-code language="typescript" [code]="storeSnippet" />
+
     <h2>API</h2>
 
     <gcd-api heading="Entrées" [rows]="inputs" />

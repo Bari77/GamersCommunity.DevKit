@@ -5,6 +5,7 @@ import {
     computed,
     effect,
     inject,
+    InjectionToken,
     input,
     model,
     output,
@@ -47,6 +48,12 @@ import { WidgetWorkspace } from "../widget-workspace";
 import { WidgetPage } from "../widget-page";
 
 /**
+ * Registry given by a component that wraps the workspace and receives the widget templates itself:
+ * declared there, they would not find the registry of the workspace.
+ */
+export const SHARED_WIDGET_DEF_REGISTRY = new InjectionToken<WidgetDefRegistry>("SHARED_WIDGET_DEF_REGISTRY");
+
+/**
  * Whole customisable profile: page rail, widget grid, catalog picker and settings.
  * Edits stay in a local draft until `save` is emitted, so a failed persist keeps
  * the owner in edit mode with their changes intact.
@@ -66,7 +73,13 @@ import { WidgetPage } from "../widget-page";
     ],
     templateUrl: "./widget-workspace.component.html",
     styleUrl: "./widget-workspace.component.scss",
-    providers: [WidgetDefRegistry],
+    providers: [
+        {
+            provide: WidgetDefRegistry,
+            useFactory: (): WidgetDefRegistry =>
+                inject(SHARED_WIDGET_DEF_REGISTRY, { optional: true }) ?? new WidgetDefRegistry(),
+        },
+    ],
 })
 export class WidgetWorkspaceComponent {
     /** Committed workspace. Never bind the value emitted by `save` back before it persists. */

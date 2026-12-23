@@ -8,6 +8,7 @@
         "./typography": "./src/_typography.scss",
         "./motion": "./src/_motion.scss",
         "./scrollbar": "./src/_scrollbar.scss",
+        "./search": "./src/_search.scss",
         "./shell": "./src/_shell.scss",
         "./utilities": "./src/_utilities.scss"
     },

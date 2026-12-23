@@ -1,0 +1,80 @@
+@let sheet = player();
+
+<header class="gc-player-hero">
+    <div class="gc-player-hero__game">
+        @if (currentGame(); as game) {
+            <img class="gc-player-hero__game-icon" [src]="game.iconUrl" alt="" />
+        }
+        <div class="gc-player-hero__game-text">
+            <p class="gc-player-hero__kicker">{{ text().kicker }}</p>
+            @if (canSwitch()) {
+                <button
+                    type="button"
+                    class="gc-player-hero__game-toggle"
+                    [attr.aria-expanded]="menuOpen()"
+                    [attr.aria-label]="text().switchGame"
+                    (click)="toggleMenu()"
+                >
+                    <span class="gc-player-hero__game-name">{{ currentGame()?.title ?? text().gameName }}</span>
+                    <svg class="gc-player-hero__chevron" viewBox="0 0 12 8" aria-hidden="true">
+                        <path
+                            d="M1 1.5 6 6.5 11 1.5"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.6"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        />
+                    </svg>
+                </button>
+                @if (menuOpen()) {
+                    <ul class="gc-player-hero__menu" role="listbox">
+                        @for (game of otherGames(); track game.id) {
+                            <li>
+                                @if (game.available) {
+                                    <a
+                                        class="gc-player-hero__menu-item"
+                                        [routerLink]="gameLink(game)"
+                                        (click)="closeMenu()"
+                                    >
+                                        <img [src]="game.iconUrl" alt="" />
+                                        <span>{{ game.title }}</span>
+                                    </a>
+                                } @else {
+                                    <span
+                                        class="gc-player-hero__menu-item gc-player-hero__menu-item--unavailable"
+                                        [attr.title]="text().unavailable"
+                                    >
+                                        <img [src]="game.iconUrl" alt="" />
+                                        <span>{{ game.title }}</span>
+                                    </span>
+                                }
+                            </li>
+                        }
+                    </ul>
+                }
+            } @else {
+                <p class="gc-player-hero__game-name">{{ currentGame()?.title ?? text().gameName }}</p>
+            }
+        </div>
+    </div>
+
+    <div class="gc-player-hero__identity">
+        @if (sheet.avatarUrl) {
+            <img class="gc-player-hero__avatar" [src]="sheet.avatarUrl" alt="" />
+        }
+        <div class="gc-player-hero__who">
+            <a
+                class="gc-player-hero__handle gc-display"
+                [routerLink]="['/users', sheet.platformUserPublicId]"
+                [attr.title]="text().profileHint"
+            >
+                {{ handle() }}
+            </a>
+            <p class="gc-player-hero__meta">
+                <span>{{ text().memberSince }}</span>
+                {{ sheet.creationDate | date: "mediumDate" }}
+            </p>
+        </div>
+    </div>
+</header>

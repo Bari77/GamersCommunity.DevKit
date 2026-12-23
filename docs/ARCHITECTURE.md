@@ -111,6 +111,16 @@ through the federation package bundler).
 - `gc-player-media-admin` / `gc-player-media-manager` — pass i18n via `[labels]`; provide `PlayerMediaStores` on the player sheet.
 - `gc-entity-wall` — queue + feed shell; project composer with `gcEntityWallComposer`, edit/extras via `ng-template gcEntityWallEdit` / `gcEntityWallExtras`.
 
+## Shared game screens
+
+What every game shows the same way lives here; a game extends it with its own domain, texts (`$localize` in the game) and colors.
+
+- `gc-player-sheet` (`gc-widgets`): hero, pages, layout editing and saving of a player sheet. The game passes its service as `api`, its widget catalog, and its widgets in an `ng-template [gcPlayerSheetWidgets]`. Colors: `--gc-player-hero-glow`, `--gc-widget-accent`, `--gc-widget-editing-border` on the host of the page.
+- `gc-player-hero` and `gc-presentation` (`gc-widgets`) can be used on their own.
+- LFG chat (`gc-widgets`): extend `LfgAd`, `LfgAdsService`, `LfgRealtimeService` and `LfgChatStore`; `gc-lfg-chat` draws the result. The game says which groups can post, what a post carries, and the avatar and link of a sender.
+- Search (`gc-sdk`): extend `ScopedSearchStore` with one `source()` per type of result; `SearchParamUtils` reads the numbers of the address. Styles of the page and frame of the cards: `@use "@gamerscommunity-dev/gc-theme/search"` in the stylesheet of the page. Filters and cards stay in the game.
+- `gc-playground-context-bar` (`gc-playground/components`): breadcrumb and section links above the standalone game.
+
 ## Game team onboarding
 
 1. `npx @gamerscommunity-dev/gc-create-game YourGame` (or clone an existing `GamersCommunity.Games.*`)

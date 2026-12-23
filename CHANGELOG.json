@@ -1,5 +1,52 @@
 [
     {
+        "version": "3.2.0",
+        "date": "2026-12-23",
+        "summary": "The player sheet, the LFG chat logic and the base of the search page move out of the games.",
+        "changes": [
+            {
+                "package": "gc-widgets",
+                "kind": "added",
+                "text": "gc-player-sheet: complete player sheet of a game (hero, pages, layout editing, saving). The game passes its service, catalog, labels and widgets. An unknown sheet shows the \"not found\" text instead of an endless skeleton."
+            },
+            {
+                "package": "gc-widgets",
+                "kind": "added",
+                "text": "gc-player-hero: header of a player sheet, with the switch to the other games."
+            },
+            {
+                "package": "gc-widgets",
+                "kind": "added",
+                "text": "gc-presentation: rich text shown to visitors and edited in place by its author."
+            },
+            {
+                "package": "gc-widgets",
+                "kind": "added",
+                "text": "LfgAd, LfgAdsService, LfgRealtimeService and LfgChatStore: base classes of an LFG chat (paging, live updates, cooldown, posting for a group, delete and report)."
+            },
+            {
+                "package": "gc-widgets",
+                "kind": "changed",
+                "text": "@microsoft/signalr is now a dependency of the package."
+            },
+            {
+                "package": "gc-sdk",
+                "kind": "added",
+                "text": "ScopedSearchStore and SearchParamUtils: search across several types of results, one tab per type, with cursor paging."
+            },
+            {
+                "package": "gc-theme",
+                "kind": "added",
+                "text": "The search entry point: styles of a search page and frame of its result cards."
+            },
+            {
+                "package": "gc-playground",
+                "kind": "added",
+                "text": "gc-playground-context-bar: breadcrumb and section links of a game running on its own."
+            }
+        ]
+    },
+    {
         "version": "3.1.0",
         "date": "2026-12-23",
         "summary": "Site and game moderators can delete the posts of a wall and the messages of a public chat; players can report a chat message.",
