@@ -76,7 +76,19 @@
                                 </p>
                             }
                             <p class="gc-lfg-chat__bubble-text">{{ message.body }}</p>
-                            <time class="gc-lfg-chat__bubble-date">{{ message.creationDate | date: "short" }}</time>
+                            <footer class="gc-lfg-chat__bubble-foot">
+                                <time class="gc-lfg-chat__bubble-date">{{ message.creationDate | date: "short" }}</time>
+                                @if (canDelete()) {
+                                    <button
+                                        type="button"
+                                        class="gc-lfg-chat__bubble-delete"
+                                        [attr.aria-label]="resolvedLabels.delete + ' – ' + message.handleLabel"
+                                        (click)="removeClick.emit(message)"
+                                    >
+                                        {{ resolvedLabels.delete }}
+                                    </button>
+                                }
+                            </footer>
                         </div>
                     </article>
                 }

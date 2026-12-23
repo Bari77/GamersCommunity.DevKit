@@ -228,9 +228,36 @@
     margin: 0.35rem 0.75rem 0;
 }
 
-.gc-lfg-chat__bubble-date {
-    display: block;
+.gc-lfg-chat__bubble-foot {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
     margin-top: 0.2rem;
+}
+
+.gc-lfg-chat__bubble.is-mine .gc-lfg-chat__bubble-foot {
+    justify-content: flex-end;
+}
+
+.gc-lfg-chat__bubble-delete {
+    appearance: none;
+    margin: 0;
+    padding: 0.15rem 0;
+    border: 0;
+    background: none;
+    color: #ff8f8f;
+    font: inherit;
+    font-size: 0.72rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.gc-lfg-chat__bubble-delete:hover,
+.gc-lfg-chat__bubble-delete:focus-visible {
+    text-decoration: underline;
+}
+
+.gc-lfg-chat__bubble-date {
     color: rgb(150 160 190 / 70%);
     font-size: 0.68rem;
 }

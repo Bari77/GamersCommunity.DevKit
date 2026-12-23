@@ -46,6 +46,12 @@ export class EntityWallPageComponent {
         { name: "pending", type: "EntityWallPost[]", default: "[]", description: "File de modération." },
         { name: "canPublish", type: "boolean", default: "false", description: "Affiche le composer." },
         { name: "canModerate", type: "boolean", default: "false", description: "Actions approve/reject/delete." },
+        {
+            name: "canDeleteAny",
+            type: "boolean",
+            default: "false",
+            description: "Supprimer tout post sans voir la file (modérateur du site ou du jeu).",
+        },
         { name: "playerPublicId", type: "string | null", default: "null", description: "Pour isMine / édition." },
         { name: "loading", type: "boolean", default: "false", description: "Squelette du fil." },
         { name: "loadingPending", type: "boolean", default: "false", description: "Squelette de la file." },

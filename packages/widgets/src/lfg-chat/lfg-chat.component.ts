@@ -38,6 +38,7 @@ export const DEFAULT_LFG_CHAT_LABELS: LfgChatLabels = {
     login: "Log in",
     loginHint: " to join the global LFG chat.",
     loginHref: "/users/login",
+    delete: "Delete",
 };
 
 /**
@@ -65,11 +66,14 @@ export class LfgChatComponent {
     public readonly showPosterPicker = input(false);
     public readonly posterOptions = input<LfgChatPosterOption[]>([]);
     public readonly selectedPosterId = input<string | null>(null);
+    /** Shows a delete button on every message, for moderators. */
+    public readonly canDelete = input(false);
     public readonly labels = input<Partial<LfgChatLabels>>({});
 
     public readonly send = output<string>();
     public readonly requestOlder = output<void>();
     public readonly selectPoster = output<string>();
+    public readonly removeClick = output<LfgChatMessage>();
 
     protected readonly messagePlaceholders = [0, 1, 2, 3];
     protected readonly stickToBottom = signal(true);
@@ -116,7 +120,13 @@ export class LfgChatComponent {
             }
 
             const isInitialPin = this.lastTailPublicId == null;
+            const tailWasRemoved =
+                !isInitialPin && !messages.some((message) => message.publicId === this.lastTailPublicId);
             this.lastTailPublicId = tailPublicId;
+            if (tailWasRemoved) {
+                return;
+            }
+
             if (this.stickToBottom()) {
                 this.pendingBelowCount.set(0);
                 this.scrollToBottom(!isInitialPin);

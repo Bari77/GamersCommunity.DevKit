@@ -1,5 +1,27 @@
 [
     {
+        "version": "3.1.0",
+        "date": "2026-12-23",
+        "summary": "Site and game moderators can delete the posts of a wall and the messages of a public chat.",
+        "changes": [
+            {
+                "package": "gc-sdk",
+                "kind": "added",
+                "text": "GameMembershipStore.isModerator: true for the staff of the site or of the game. PlatformSession carries siteRoles and gameRoles, and moderatesGame() reads them."
+            },
+            {
+                "package": "gc-widgets",
+                "kind": "added",
+                "text": "gc-entity-wall: canDeleteAny shows Delete on every post without opening the review queue. gc-lfg-chat: canDelete shows Delete on every message and removeClick reports it; label delete."
+            },
+            {
+                "package": "gc-widgets",
+                "kind": "fixed",
+                "text": "gc-lfg-chat: removing the last message no longer counts as a new message."
+            }
+        ]
+    },
+    {
         "version": "3.0.0",
         "date": "2026-12-23",
         "summary": "The packages move to the GamersCommunity-Dev organization: @bari77/gc-* becomes @gamerscommunity-dev/gc-*.",

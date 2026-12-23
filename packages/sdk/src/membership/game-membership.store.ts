@@ -2,6 +2,7 @@ import { computed, inject, Injectable, resource, signal } from "@angular/core";
 import { Router } from "@angular/router";
 import { firstValueFrom } from "rxjs";
 import { PlatformSessionService } from "../platform/platform-session.service";
+import { moderatesGame } from "../platform/moderates-game";
 import { PlatformSession } from "../platform/platform-session.model";
 import { PromiseUtils } from "../utils/promise.utils";
 import { ResourceUtils } from "../utils/resource.utils";
@@ -20,6 +21,9 @@ const NO_SHEET: GameSheetResolveResult = { playerPublicId: null, hasSheet: false
 export class GameMembershipStore {
     public readonly session = computed(() => this.sessionResource.value());
     public readonly isAuthenticated = computed(() => this.session() !== null);
+
+    /** Staff of the site or of this game: may delete what others wrote. */
+    public readonly isModerator = computed(() => moderatesGame(this.session(), this.config.gameUrl));
 
     public readonly playerPublicId = computed(
         () => this.$createdPlayerPublicId() ?? this.resolutionResource.value().playerPublicId,
