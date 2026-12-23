@@ -56,8 +56,8 @@
 }
 
 .gc-lfg-chat__offline.is-connecting {
-    background: color-mix(in srgb, var(--gc-accent) 16%, transparent);
-    color: rgb(240 230 200 / 92%);
+    background: rgb(255 255 255 / 5%);
+    color: rgb(170 180 210 / 85%);
 }
 
 .gc-lfg-chat__thread {
