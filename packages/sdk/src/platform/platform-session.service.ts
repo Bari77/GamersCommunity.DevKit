@@ -18,6 +18,8 @@ export class PlatformSessionService extends BaseService {
                 nickname: dto.nickname,
                 discriminator: dto.discriminator,
                 avatarUrl: dto.avatarUrl,
+                siteRoles: dto.siteRoles ?? [],
+                gameRoles: dto.gameRoles ?? [],
                 activeMute: dto.activeMute ?? null,
             })),
         );

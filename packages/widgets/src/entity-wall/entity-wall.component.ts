@@ -42,6 +42,8 @@ export class EntityWallComponent {
     public readonly pending = input<EntityWallPost[]>([]);
     public readonly canPublish = input(false);
     public readonly canModerate = input(false);
+    /** Lets a site or game moderator delete any post, without opening the review queue to them. */
+    public readonly canDeleteAny = input(false);
     public readonly playerPublicId = input<string | null>(null);
     public readonly loading = input(false);
     public readonly loadingPending = input(false);
@@ -80,7 +82,7 @@ export class EntityWallComponent {
     }
 
     protected canDelete(post: EntityWallPost): boolean {
-        return this.canModerate() || this.isAuthor(post);
+        return this.canModerate() || this.canDeleteAny() || this.isAuthor(post);
     }
 
     protected isAuthor(post: EntityWallPost): boolean {

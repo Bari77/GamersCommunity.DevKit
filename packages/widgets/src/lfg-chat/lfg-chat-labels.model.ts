@@ -13,4 +13,5 @@ export interface LfgChatLabels {
     login: string;
     loginHint: string;
     loginHref: string;
+    delete?: string;
 }

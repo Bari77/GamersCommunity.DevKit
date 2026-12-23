@@ -85,6 +85,7 @@ export interface LfgChatMessage {
             default: "null",
             description: "Option sélectionnée.",
         },
+        { name: "canDelete", type: "boolean", default: "false", description: "Bouton supprimer sur chaque message." },
         {
             name: "labels",
             type: "Partial<LfgChatLabels>",
@@ -97,5 +98,6 @@ export interface LfgChatMessage {
         { name: "send", type: "string", description: "Corps du message à publier." },
         { name: "requestOlder", type: "void", description: "Charger la page précédente." },
         { name: "selectPoster", type: "string", description: "publicId choisi dans le picker." },
+        { name: "removeClick", type: "LfgChatMessage", description: "Suppression d’un message." },
     ];
 }
