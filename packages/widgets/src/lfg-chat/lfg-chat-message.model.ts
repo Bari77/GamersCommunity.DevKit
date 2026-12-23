@@ -8,7 +8,7 @@ export interface LfgChatMessage {
     isMine: boolean;
     /** Shown as a card saying so; consecutive ones share a single card. */
     isDeleted?: boolean;
-    /** Already reported by this visitor: the report icon stays lit. */
+    /** Already reported by this visitor: the menu says so. */
     isReported?: boolean;
     /** Shown when no leading template is projected. */
     avatarUrl?: string | null;

@@ -239,54 +239,99 @@
     justify-content: flex-end;
 }
 
-.gc-lfg-chat__actions {
-    display: flex;
-    flex-shrink: 0;
-    align-items: center;
-    align-self: center;
-    gap: 0.1rem;
+.gc-lfg-chat__bubble-body.has-menu {
+    position: relative;
 }
 
-.gc-lfg-chat__actions--confirm {
-    gap: 0.25rem;
-    padding: 0.1rem 0.25rem 0.1rem 0.6rem;
-    border-radius: 999px;
-    background: rgb(255 255 255 / 7%);
-    color: #f4f7ff;
-    font-size: 0.75rem;
-    font-weight: 600;
+.gc-lfg-chat__bubble-body.has-menu .gc-lfg-chat__bubble-sender {
+    margin-right: 1.4rem;
 }
 
-.gc-lfg-chat__action {
+.gc-lfg-chat__menu-toggle,
+.gc-lfg-chat__menu-item,
+.gc-lfg-chat__menu-answer {
     appearance: none;
-    display: grid;
-    place-items: center;
-    width: 1.75rem;
-    height: 1.75rem;
     margin: 0;
     padding: 0;
     border: 0;
-    border-radius: 999px;
     background: none;
     color: rgb(190 200 230 / 88%);
-    font-size: 1.05rem;
+    font: inherit;
     cursor: pointer;
 }
 
-.gc-lfg-chat__action:hover,
-.gc-lfg-chat__action:focus-visible {
+.gc-lfg-chat__menu-toggle {
+    position: absolute;
+    top: 0.2rem;
+    right: 0.2rem;
+    display: grid;
+    place-items: center;
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 999px;
+    font-size: 1rem;
+}
+
+.gc-lfg-chat__menu-toggle:hover,
+.gc-lfg-chat__menu-toggle:focus-visible,
+.gc-lfg-chat__menu-item:not(:disabled):hover,
+.gc-lfg-chat__menu-item:focus-visible,
+.gc-lfg-chat__menu-answer:hover,
+.gc-lfg-chat__menu-answer:focus-visible {
     background: rgb(255 255 255 / 10%);
 }
 
-.gc-lfg-chat__action--report {
-    color: #ffaa00;
+.gc-lfg-chat__menu {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    width: 10rem;
+    padding: 0.3rem;
+    border-radius: inherit;
+    background: var(--gc-surface-2, #1a2234);
+    color: #f4f7ff;
+    font-size: 0.82rem;
 }
 
-.gc-lfg-chat__action--report.is-done {
+.gc-lfg-chat__menu-item {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    width: 100%;
+    padding: 0.45rem 0.55rem;
+    border-radius: 0.4rem;
+    color: inherit;
+    text-align: left;
+}
+
+.gc-lfg-chat__menu-item:disabled {
+    color: rgb(160 170 200 / 85%);
     cursor: default;
 }
 
-.gc-lfg-chat__action--delete {
+.gc-lfg-chat__menu-question {
+    flex: 1;
+    padding-left: 0.55rem;
+    font-weight: 600;
+}
+
+.gc-lfg-chat__menu-answer {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 999px;
+}
+
+.gc-lfg-chat__menu nb-icon {
+    font-size: 1.1rem;
+}
+
+.gc-lfg-chat__menu-icon--report {
+    color: #ffaa00;
+}
+
+.gc-lfg-chat__menu-icon--delete {
     color: #ff8f8f;
 }
 

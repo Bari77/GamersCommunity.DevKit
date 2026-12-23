@@ -91,13 +91,13 @@ export interface LfgChatMessage {
             name: "canDelete",
             type: "boolean",
             default: "false",
-            description: "Icône supprimer à côté de chaque message.",
+            description: "Supprimer dans le menu de chaque message.",
         },
         {
             name: "canReport",
             type: "boolean",
             default: "false",
-            description: "Icône signaler à côté des messages des autres.",
+            description: "Signaler dans le menu des messages des autres.",
         },
         {
             name: "draft",

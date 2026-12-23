@@ -13,9 +13,11 @@ export interface LfgChatLabels {
     login: string;
     loginHint: string;
     loginHref: string;
+    /** Name of the menu of a message, for screen readers. */
+    actions?: string;
     delete?: string;
     report?: string;
-    /** Tooltip once the message is reported. */
+    /** Menu entry once the message is reported. */
     reported?: string;
     confirmDelete?: string;
     confirmReport?: string;

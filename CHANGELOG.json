@@ -17,7 +17,7 @@
             {
                 "package": "gc-widgets",
                 "kind": "added",
-                "text": "gc-lfg-chat: canDelete and canReport show icons next to the messages, with a tooltip and a confirmation; removeClick and reportClick follow it. A message with isDeleted becomes a card, and draft fills the composer."
+                "text": "gc-lfg-chat: canDelete and canReport add a menu to the corner of the messages, with a confirmation; removeClick and reportClick follow it. A message with isDeleted becomes a card, and draft fills the composer."
             },
             {
                 "package": "gc-widgets",
