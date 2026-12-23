@@ -304,7 +304,7 @@ async function runEdit(root, target, layout, editorPort) {
     const vendorRoot = resolve(stageRoot, "vendor");
 
     stageSources(resolve(packageRoot, "editor"), editorRoot);
-    stageVendorPackages(resolve(root, "node_modules", "@bari77"), vendorRoot);
+    stageVendorPackages(resolve(root, "node_modules", "@gamerscommunity-dev"), vendorRoot);
 
     const requireFromPkg = createRequire(resolve(packageRoot, "package.json"));
     const vitePkgDir = dirname(requireFromPkg.resolve("vite/package.json"));

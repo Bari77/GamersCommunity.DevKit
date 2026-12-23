@@ -1,6 +1,6 @@
 import { Component, computed, effect, inject, input } from "@angular/core";
-import { PlayerMediaKind, PlayerMediaStores } from "@bari77/gc-sdk";
-import { SkeletonComponent } from "@bari77/gc-ui";
+import { PlayerMediaKind, PlayerMediaStores } from "@gamerscommunity-dev/gc-sdk";
+import { SkeletonComponent } from "@gamerscommunity-dev/gc-ui";
 import { MediaGalleryComponent } from "../../components/media-gallery/media-gallery.component";
 import { TwitchEmbedComponent } from "../../components/twitch-embed/twitch-embed.component";
 import { DEFAULT_PLAYER_MEDIA_MANAGER_LABELS } from "../labels";

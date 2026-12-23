@@ -1,4 +1,4 @@
-import { WidgetCatalog } from "@bari77/gc-widgets";
+import { WidgetCatalog } from "@gamerscommunity-dev/gc-widgets";
 import { GRID_COLUMNS } from "@shared/grid";
 
 export const gameWorkspaceRegistry = {

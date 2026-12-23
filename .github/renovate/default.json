@@ -40,7 +40,7 @@
         },
         {
             "description": "GamersCommunity packages (Core NuGet, DevKit npm lockstep): bumped as soon as a version is published, merged by GitHub once CI is green.",
-            "matchPackageNames": ["GamersCommunity.*", "@bari77/gc-*"],
+            "matchPackageNames": ["GamersCommunity.*", "@gamerscommunity-dev/gc-*"],
             "groupName": "GamersCommunity packages",
             "groupSlug": "gamerscommunity",
             "commitMessageTopic": "GamersCommunity packages",

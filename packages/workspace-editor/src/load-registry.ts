@@ -72,7 +72,7 @@ async function bundleCatalogModule(gameRoot: string, moduleRel: string): Promise
             logLevel: "silent",
             packages: "external",
             alias: readTsconfigPaths(gameRoot),
-            external: ["@angular/*", "@nebular/*", "@bari77/*", "rxjs", "rxjs/*", "zone.js"],
+            external: ["@angular/*", "@nebular/*", "@gamerscommunity-dev/*", "rxjs", "rxjs/*", "zone.js"],
         });
 
         // Await before finally: otherwise rmSync deletes catalog.mjs before import resolves (ENOENT).

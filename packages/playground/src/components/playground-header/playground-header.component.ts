@@ -1,6 +1,6 @@
 import { Component, computed, input, signal } from "@angular/core";
 import { RouterLink } from "@angular/router";
-import { SkeletonComponent } from "@bari77/gc-ui";
+import { SkeletonComponent } from "@gamerscommunity-dev/gc-ui";
 import { NbButtonModule, NbContextMenuModule, NbIconModule, NbMenuItem, NbTooltipModule } from "@nebular/theme";
 import { PLAYGROUND_BANNER } from "../../index";
 import { PlaygroundHeaderLabels } from "./playground-header-labels.model";

@@ -284,8 +284,8 @@ Options:
   -h, --help              Show help
 
 Example:
-  npx @bari77/gc-create-game StarCraft
-  npx @bari77/gc-create-game LeagueOfLegends --front-port 4203 --gateway-port 8083
+  npx @gamerscommunity-dev/gc-create-game StarCraft
+  npx @gamerscommunity-dev/gc-create-game LeagueOfLegends --front-port 4203 --gateway-port 8083
 `);
 }
 

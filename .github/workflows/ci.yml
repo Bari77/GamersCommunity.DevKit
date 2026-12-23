@@ -10,7 +10,7 @@ permissions:
   contents: read
   packages: read
 
-# Prefer a PAT (read:packages) as PACKAGES_READ_TOKEN so CI can install @bari77/* and GamersCommunity.* from other repos.
+# Prefer a PAT (read:packages) as PACKAGES_READ_TOKEN so CI can install @gamerscommunity-dev/* and GamersCommunity.* from other repos.
 
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
@@ -27,7 +27,7 @@ jobs:
         with:
           node-version: "22"
           registry-url: https://npm.pkg.github.com
-          scope: "@bari77"
+          scope: "@gamerscommunity-dev"
           cache: npm
 
       - name: Install
@@ -54,7 +54,7 @@ jobs:
         run: npm run docs:build
 
       - name: Browser tests
-        run: npm run test:e2e --workspace=@bari77/gc-docs
+        run: npm run test:e2e --workspace=@gamerscommunity-dev/gc-docs
         env:
           CHROME_BIN: ${{ steps.chrome.outputs.chrome-path }}
 

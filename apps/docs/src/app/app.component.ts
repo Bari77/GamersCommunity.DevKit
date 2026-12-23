@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, signal } from "@angular/core";
 import { RouterLink, RouterLinkActive, RouterOutlet } from "@angular/router";
-import { BreadcrumbComponent } from "@bari77/gc-ui";
+import { BreadcrumbComponent } from "@gamerscommunity-dev/gc-ui";
 import { DOCS_VERSION, docsNav, REPOSITORY_URL, SITE_NAME } from "./docs.config";
 
 @Component({

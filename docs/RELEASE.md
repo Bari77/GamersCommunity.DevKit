@@ -2,7 +2,7 @@
 
 ## Versioning: lockstep
 
-Every `@bari77/gc-*` package shares one version, driven by the tag. A `vX.Y.Z` tag publishes all
+Every `@gamerscommunity-dev/gc-*` package shares one version, driven by the tag. A `vX.Y.Z` tag publishes all
 seven packages at `X.Y.Z`, even the ones whose content did not change — same model as `@angular/*`.
 From **1.0.0** onward the lockstep version follows **SemVer** (see table below). Pick the bump from
 the **most severe** change in the release (one breaking API change ⇒ major for the whole lockstep).
@@ -20,7 +20,7 @@ Removing protected helpers subclasses rely on (e.g. drop `postJson`) ⇒ **major
 
 Consequences:
 
-- **Consumers must pin every `@bari77/*` dependency to the same version.** Mixing
+- **Consumers must pin every `@gamerscommunity-dev/*` dependency to the same version.** Mixing
   `gc-ui@1.0.0` with `gc-theme@1.2.0` is not a supported combination, even when it happens to work.
 - The `version` field in each `packages/*/package.json` is kept in sync with the last published tag.
   The workflow overwrites it at publish time, so it is documentation rather than the source of truth.
@@ -32,19 +32,19 @@ There is no per-package release. If only `gc-ui` changed, still cut a full tag.
 
 Pushing a `vX.Y.Z` tag runs `.github/workflows/release.yml`:
 
-1. Pin package versions from the tag, then `npm install` (workspace packages keep `"@bari77/gc-sdk": "*"` in source; the workflow rewrites that to `X.Y.Z` before publish)
+1. Pin package versions from the tag, then `npm install` (workspace packages keep `"@gamerscommunity-dev/gc-sdk": "*"` in source; the workflow rewrites that to `X.Y.Z` before publish)
 2. Publish npm packages to **GitHub Packages**
-    - `@bari77/gc-sdk`
-    - `@bari77/gc-msw`
-    - `@bari77/gc-playground`
-    - `@bari77/gc-ui`
-    - `@bari77/gc-widgets`
-    - `@bari77/gc-theme`
-    - `@bari77/gc-create-game` (clones `GamersCommunity.Games.Template` at runtime — no template bundled in the package)
-3. Build & push image **`ghcr.io/bari77/gc-devgateway:X.Y.Z`**
+    - `@gamerscommunity-dev/gc-sdk`
+    - `@gamerscommunity-dev/gc-msw`
+    - `@gamerscommunity-dev/gc-playground`
+    - `@gamerscommunity-dev/gc-ui`
+    - `@gamerscommunity-dev/gc-widgets`
+    - `@gamerscommunity-dev/gc-theme`
+    - `@gamerscommunity-dev/gc-create-game` (clones `GamersCommunity.Games.Template` at runtime — no template bundled in the package)
+3. Build & push image **`ghcr.io/gamerscommunity-dev/gc-devgateway:X.Y.Z`**
 4. Create a **GitHub Release**
 
-> npm scope = GitHub owner (`Bari77`). Hence `@bari77/gc-*` rather than `@gamerscommunity/*`.  
+> npm scope = GitHub owner (`GamersCommunity-Dev`), in lower case. Hence `@gamerscommunity-dev/gc-*`.  
 > If you later create a `gamerscommunity` organization, the scope can be renamed.
 
 ## Release notes
@@ -82,7 +82,7 @@ git push origin v1.0.0
 Front `.npmrc`:
 
 ```
-@bari77:registry=https://npm.pkg.github.com
+@gamerscommunity-dev:registry=https://npm.pkg.github.com
 //npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
 ```
 
@@ -94,14 +94,14 @@ npm install
 ```json
 {
     "dependencies": {
-        "@bari77/gc-sdk": "1.0.0",
-        "@bari77/gc-msw": "1.0.0",
-        "@bari77/gc-playground": "1.0.0"
+        "@gamerscommunity-dev/gc-sdk": "1.0.0",
+        "@gamerscommunity-dev/gc-msw": "1.0.0",
+        "@gamerscommunity-dev/gc-playground": "1.0.0"
     }
 }
 ```
 
-Pin exact versions, and keep them identical across every `@bari77/*` entry — see the lockstep
+Pin exact versions, and keep them identical across every `@gamerscommunity-dev/*` entry — see the lockstep
 section above.
 
 ### Create a game
@@ -109,12 +109,12 @@ section above.
 `npx` reads the **user** `.npmrc` (or the cwd one), not a game Front `.npmrc`:
 
 ```
-@bari77:registry=https://npm.pkg.github.com
+@gamerscommunity-dev:registry=https://npm.pkg.github.com
 //npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
 ```
 
 ```bash
-npx @bari77/gc-create-game YourGame
+npx @gamerscommunity-dev/gc-create-game YourGame
 # clones GamersCommunity-Dev/Games.Template (main), renames Template → YourGame
 # existing empty GitHub clone (`.git` + stub README) is reused
 ```
@@ -123,8 +123,8 @@ npx @bari77/gc-create-game YourGame
 
 ```yaml
 devgateway:
-    image: ghcr.io/bari77/gc-devgateway:latest
-    # or pin: ghcr.io/bari77/gc-devgateway:1.0.0 / DEVGATEWAY_VERSION=1.0.0
+    image: ghcr.io/gamerscommunity-dev/gc-devgateway:latest
+    # or pin: ghcr.io/gamerscommunity-dev/gc-devgateway:1.0.0 / DEVGATEWAY_VERSION=1.0.0
 ```
 
 ```powershell
@@ -134,7 +134,7 @@ echo $env:GITHUB_TOKEN | docker login ghcr.io -u USER --password-stdin
 ### Game team layout
 
 ```text
-npx @bari77/gc-create-game YourGame
+npx @gamerscommunity-dev/gc-create-game YourGame
 (+ GitHub Packages / GHCR auth)
 # no Core, no prod Gateway, no shell Front
 ```

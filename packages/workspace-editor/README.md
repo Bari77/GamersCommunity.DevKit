@@ -1,4 +1,4 @@
-# @bari77/gc-workspace-editor
+# @gamerscommunity-dev/gc-workspace-editor
 
 Standalone CLI and local SPA to validate and edit a game's **default workspace** JSON layouts.
 
@@ -38,7 +38,7 @@ In `package.json`:
         "workspace:edit:guild": "gc-workspace edit --target guild"
     },
     "devDependencies": {
-        "@bari77/gc-workspace-editor": "1.0.0"
+        "@gamerscommunity-dev/gc-workspace-editor": "1.0.0"
     }
 }
 ```
@@ -60,7 +60,7 @@ Legacy flat `gcWorkspace.catalog` / `defaultLayout` fields still work and are tr
 ### `widget-catalog.ts` (plain TS, no Angular)
 
 ```typescript
-import type { WidgetCatalog } from "@bari77/gc-widgets";
+import type { WidgetCatalog } from "@gamerscommunity-dev/gc-widgets";
 
 export const gameWorkspaceRegistry = {
     catalog: [/* WidgetCatalogEntry[] */] satisfies WidgetCatalog,
@@ -105,7 +105,7 @@ gc-workspace edit --port 4320
 `--target` and `--layout` only pick what the editor opens first; the picker still lists everything
 the scan found.
 
-`edit` copies the editor app and every `@bari77` package shipped as raw TypeScript into
+`edit` copies the editor app and every `@gamerscommunity-dev` package shipped as raw TypeScript into
 `.gc-workspace/{port}/` at the root of the game front, because the Angular compiler plugin ignores
 anything under `node_modules`. Add `/.gc-workspace` to the game `.gitignore`.
 

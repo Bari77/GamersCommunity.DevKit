@@ -1,4 +1,4 @@
-import { gcAngular } from "@bari77/gc-lint";
+import { gcAngular } from "@gamerscommunity-dev/gc-lint";
 
 export default gcAngular({
     prefix: ["gc", "gcd"],

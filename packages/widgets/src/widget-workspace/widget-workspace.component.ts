@@ -12,7 +12,7 @@ import {
     TemplateRef,
     untracked,
 } from "@angular/core";
-import { ModalComponent } from "@bari77/gc-ui";
+import { ModalComponent } from "@gamerscommunity-dev/gc-ui";
 import { findCatalogEntry, WidgetCatalog } from "../catalog";
 import { WidgetCatalogEntry } from "../widget-catalog-entry";
 import { WidgetDefRegistry } from "../widget-def.registry";

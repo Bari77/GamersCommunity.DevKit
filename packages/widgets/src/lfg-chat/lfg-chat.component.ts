@@ -11,7 +11,7 @@ import {
 } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { RouterLink } from "@angular/router";
-import { SkeletonComponent } from "@bari77/gc-ui";
+import { SkeletonComponent } from "@gamerscommunity-dev/gc-ui";
 import { NbChatModule, NbSelectModule } from "@nebular/theme";
 import { LfgChatMessage } from "./lfg-chat-message.model";
 import { LfgChatPosterOption } from "./lfg-chat-poster-option.model";

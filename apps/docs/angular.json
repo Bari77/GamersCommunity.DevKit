@@ -19,7 +19,10 @@
                         "index": "src/index.html",
                         "tsConfig": "tsconfig.app.json",
                         "polyfills": ["zone.js"],
-                        "styles": ["../../node_modules/@bari77/gc-theme/src/global.scss", "src/styles.scss"],
+                        "styles": [
+                            "../../node_modules/@gamerscommunity-dev/gc-theme/src/global.scss",
+                            "src/styles.scss"
+                        ],
                         "outputPath": "dist"
                     },
                     "configurations": {

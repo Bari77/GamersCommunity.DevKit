@@ -14,7 +14,7 @@ import { PageComponent } from "../../shared/page.component";
     styleUrl: "./catalog-page.component.scss",
 })
 export class CatalogPageComponent {
-    protected readonly catalogSnippet = `import type { WidgetCatalog } from '@bari77/gc-widgets';
+    protected readonly catalogSnippet = `import type { WidgetCatalog } from '@gamerscommunity-dev/gc-widgets';
 
 const catalog: WidgetCatalog = [
     {

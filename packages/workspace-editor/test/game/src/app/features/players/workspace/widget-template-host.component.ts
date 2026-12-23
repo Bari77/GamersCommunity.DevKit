@@ -1,5 +1,5 @@
 import { Component, input } from "@angular/core";
-import { WidgetDefDirective } from "@bari77/gc-widgets";
+import { WidgetDefDirective } from "@gamerscommunity-dev/gc-widgets";
 
 @Component({
     selector: "gc-widget-template-host",

@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, effect, input, output, signal, untracked } from "@angular/core";
-import { isRichHtmlBlank, RichContentComponent, RichEditorComponent } from "@bari77/gc-ui";
+import { isRichHtmlBlank, RichContentComponent, RichEditorComponent } from "@gamerscommunity-dev/gc-ui";
 
 /** In-place note editor for the live workspace demo: draft, then save or cancel. */
 @Component({

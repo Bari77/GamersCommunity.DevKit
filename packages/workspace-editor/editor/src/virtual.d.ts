@@ -1,5 +1,5 @@
 declare module "virtual:game-editor-registry" {
-    import type { GameWorkspaceRegistry } from "@bari77/gc-workspace-editor";
+    import type { GameWorkspaceRegistry } from "@gamerscommunity-dev/gc-workspace-editor";
 
     /** One lazy loader per workspace target found in the game front. */
     export const gameWorkspaceRegistries: Record<string, () => Promise<GameWorkspaceRegistry>>;

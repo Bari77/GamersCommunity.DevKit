@@ -10,6 +10,6 @@ Shared module: [`AgentKit/`](AgentKit/) → [GamersCommunity.AgentKit](https://g
 ## Repo-specific
 
 - Shared Angular packages (`gc-ui`, `gc-widgets`, `gc-sdk`, …), CLI, DevGateway image, and kit docs live here.
-- Consumers must use **published** lockstep `@bari77/*` versions — never instruct `file:` / local `dist`.
+- Consumers must use **published** lockstep `@gamerscommunity-dev/*` versions — never instruct `file:` / local `dist`.
 - Package architecture / federation / release details: `docs/` in this repo (not AgentKit).
 - After AgentKit submodule updates: `node AgentKit/scripts/sync-claude.mjs`.

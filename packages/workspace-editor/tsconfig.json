@@ -9,8 +9,8 @@
         "strict": true,
         "skipLibCheck": true,
         "paths": {
-            "@bari77/gc-widgets/catalog": ["../widgets/src/catalog.ts"],
-            "@bari77/gc-widgets/workspace": ["../widgets/src/workspace.ts"]
+            "@gamerscommunity-dev/gc-widgets/catalog": ["../widgets/src/catalog.ts"],
+            "@gamerscommunity-dev/gc-widgets/workspace": ["../widgets/src/workspace.ts"]
         }
     },
     "include": ["src/**/*.ts"]

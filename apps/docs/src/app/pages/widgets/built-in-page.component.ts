@@ -5,7 +5,7 @@ import {
     LinkListComponent,
     MediaGalleryComponent,
     TwitchEmbedComponent,
-} from "@bari77/gc-widgets";
+} from "@gamerscommunity-dev/gc-widgets";
 import { ApiTableComponent } from "../../shared/api-table.component";
 import { ApiRow } from "../../shared/api-row.model";
 import { CodeBlockComponent } from "../../shared/code-block.component";
