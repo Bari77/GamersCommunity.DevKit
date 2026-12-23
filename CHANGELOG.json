@@ -23,6 +23,11 @@
                 "package": "gc-widgets",
                 "kind": "fixed",
                 "text": "gc-lfg-chat: removing the last message no longer counts as a new message."
+            },
+            {
+                "package": "gc-widgets",
+                "kind": "changed",
+                "text": "gc-lfg-chat: the banner shown while connecting (offlineConnecting) is neutral grey instead of the accent colour."
             }
         ]
     },
