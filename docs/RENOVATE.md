@@ -45,6 +45,6 @@ maintain, and deleting a repository needs no clean-up here. A game created from 
 ```json
 {
     "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-    "extends": ["local>Bari77/GamersCommunity.DevKit//.github/renovate/default"]
+    "extends": ["local>GamersCommunity-Dev/DevKit//.github/renovate/default"]
 }
 ```

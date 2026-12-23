@@ -3,7 +3,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 
-const TEMPLATE_REPO = "https://github.com/Bari77/GamersCommunity.Games.Template.git";
+const TEMPLATE_REPO = "https://github.com/GamersCommunity-Dev/Games.Template.git";
 const TEMPLATE_REF = "main";
 
 const SRC = {
@@ -271,7 +271,7 @@ export function isFreshGameDir(dest) {
 function printHelp() {
     console.log(`Usage: gc-create-game <GameName> [options]
 
-Scaffold GamersCommunity.Games.<GameName> by cloning
+Scaffold Games.<GameName> by cloning
 ${TEMPLATE_REPO} (${TEMPLATE_REF}) and renaming Template → your game.
 
 If the target folder already exists (typical after creating the GitHub repo),
@@ -311,7 +311,7 @@ export async function main(argv) {
     };
 
     const parent = path.resolve(opts.out ?? process.cwd());
-    const folderName = `GamersCommunity.Games.${names.GamePascal}`;
+    const folderName = `Games.${names.GamePascal}`;
     const dest = path.basename(parent) === folderName ? parent : path.join(parent, folderName);
     if (!isFreshGameDir(dest)) {
         throw new Error(`Target already exists and is not empty: ${dest}`);

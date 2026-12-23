@@ -98,7 +98,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          repository: ${{ github.repository_owner }}/GamersCommunity.${{ matrix.repo }}
+          repository: ${{ github.repository_owner }}/${{ matrix.repo }}
 
       - uses: actions/setup-dotnet@v4
         with:

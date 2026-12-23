@@ -22,7 +22,7 @@ Every image is built for its environment: a front copies `src/environments/envir
 ```yaml
 jobs:
     docker:
-        uses: Bari77/GamersCommunity.DevKit/.github/workflows/docker-release.yml@main
+        uses: GamersCommunity-Dev/DevKit/.github/workflows/docker-release.yml@main
         with:
             registry: ${{ vars.REGISTRY }}
             environment: ${{ inputs.environment }}
