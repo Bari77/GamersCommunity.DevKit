@@ -94,6 +94,12 @@ export interface LfgChatMessage {
             description: "Supprimer dans le menu de chaque message.",
         },
         {
+            name: "canDeleteOwn",
+            type: "boolean",
+            default: "false",
+            description: "Supprimer dans le menu de ses propres messages.",
+        },
+        {
             name: "canReport",
             type: "boolean",
             default: "false",

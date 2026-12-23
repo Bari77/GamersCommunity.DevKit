@@ -65,7 +65,8 @@
                                 </span>
                             }
                             @let reportable = canReport() && !message.isMine;
-                            @let hasMenu = reportable || canDelete();
+                            @let deletable = canDelete() || (canDeleteOwn() && message.isMine);
+                            @let hasMenu = reportable || deletable;
                             <div class="gc-lfg-chat__bubble-body" [class.has-menu]="hasMenu">
                                 @if (hasMenu) {
                                     <button
@@ -76,7 +77,7 @@
                                         [attr.aria-label]="copy.actions + ' – ' + message.handleLabel"
                                         [nbPopover]="menuItems"
                                         nbPopoverTrigger="click"
-                                        nbPopoverPlacement="bottom-end"
+                                        [nbPopoverPlacement]="message.isMine ? 'bottom-start' : 'bottom-end'"
                                         [nbPopoverOffset]="4"
                                         (nbPopoverShowStateChange)="confirming.set(null)"
                                     >
@@ -124,7 +125,7 @@
                                                         {{ message.isReported ? copy.reported : copy.report }}
                                                     </button>
                                                 }
-                                                @if (canDelete()) {
+                                                @if (deletable) {
                                                     <button
                                                         type="button"
                                                         class="gc-lfg-chat__menu-item"

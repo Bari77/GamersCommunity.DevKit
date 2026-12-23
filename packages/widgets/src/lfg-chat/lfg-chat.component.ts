@@ -90,6 +90,8 @@ export class LfgChatComponent {
     public readonly selectedPosterId = input<string | null>(null);
     /** Adds Delete to the menu of every message, for moderators. */
     public readonly canDelete = input(false);
+    /** Adds Delete to the menu of the messages of the visitor. */
+    public readonly canDeleteOwn = input(false);
     /** Adds Report to the menu of the messages of the others. */
     public readonly canReport = input(false);
     /** Text put back in the composer, e.g. a message that was refused. */
