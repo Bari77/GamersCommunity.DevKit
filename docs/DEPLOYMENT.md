@@ -39,7 +39,7 @@ The repository needs the variable `REGISTRY` and the secrets `REGISTRY_USERNAME`
 
 ## Build secrets
 
-The Dockerfiles read GitHub Packages (Core on NuGet, `@bari77/*` on npm) through the BuildKit secret `github_token`,
+The Dockerfiles read GitHub Packages (Core on NuGet, `@gamerscommunity-dev/*` on npm) through the BuildKit secret `github_token`,
 so the token never lands in an image layer:
 
 ```sh

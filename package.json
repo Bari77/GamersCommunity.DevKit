@@ -11,11 +11,11 @@
         "build": "npm run build --workspaces --if-present",
         "lint": "prettier --check . && eslint .",
         "lint:fix": "prettier --write . && eslint . --fix",
-        "docs": "npm start --workspace=@bari77/gc-docs",
-        "docs:build": "npm run build:site --workspace=@bari77/gc-docs"
+        "docs": "npm start --workspace=@gamerscommunity-dev/gc-docs",
+        "docs:build": "npm run build:site --workspace=@gamerscommunity-dev/gc-docs"
     },
     "devDependencies": {
-        "@bari77/gc-lint": "*",
+        "@gamerscommunity-dev/gc-lint": "*",
         "eslint": "^9.39.5",
         "prettier": "^3.9.10"
     },

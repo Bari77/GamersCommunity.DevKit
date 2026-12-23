@@ -30,7 +30,7 @@ export class PlayerMediaPageComponent {
   DEFAULT_PLAYER_MEDIA_ADMIN_LABELS,
   type PlayerMediaManagerLabels,
   type PlayerMediaAdminLabels,
-} from '@bari77/gc-widgets';
+} from '@gamerscommunity-dev/gc-widgets';
 
 const labels: PlayerMediaManagerLabels = {
   ...DEFAULT_PLAYER_MEDIA_MANAGER_LABELS,

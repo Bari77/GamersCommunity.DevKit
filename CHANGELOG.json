@@ -1,5 +1,27 @@
 [
     {
+        "version": "3.0.0",
+        "date": "2026-12-23",
+        "summary": "The packages move to the GamersCommunity-Dev organization: @bari77/gc-* becomes @gamerscommunity-dev/gc-*.",
+        "changes": [
+            {
+                "package": "devkit",
+                "kind": "changed",
+                "text": "Breaking: every package is now published as @gamerscommunity-dev/gc-*. Rename the dependencies, the imports, the skip and shared entries of federation.config.mjs, and add @gamerscommunity-dev:registry=https://npm.pkg.github.com to .npmrc. The shell and the games must switch together, because they share gc-ui at run time. No API change."
+            },
+            {
+                "package": "devkit",
+                "kind": "changed",
+                "text": "The DevGateway image is published as ghcr.io/gamerscommunity-dev/gc-devgateway."
+            },
+            {
+                "package": "gc-create-game",
+                "kind": "changed",
+                "text": "Clones GamersCommunity-Dev/Games.Template and writes the game in Games.<Name>, without the GamersCommunity. prefix."
+            }
+        ]
+    },
+    {
         "version": "2.2.0",
         "date": "2026-10-14",
         "summary": "gc-playground : header et sélecteur de persona du playground partagés entre les jeux (@bari77/gc-playground/components) ; bootstrapMocks attend le contrôle du service worker MSW.",

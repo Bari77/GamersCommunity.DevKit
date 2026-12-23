@@ -1,7 +1,7 @@
 import { DatePipe, NgTemplateOutlet } from "@angular/common";
 import { Component, contentChild, input, output, signal } from "@angular/core";
 import { RouterLink } from "@angular/router";
-import { RichContentComponent, SkeletonComponent, SkeletonTextComponent } from "@bari77/gc-ui";
+import { RichContentComponent, SkeletonComponent, SkeletonTextComponent } from "@gamerscommunity-dev/gc-ui";
 import { NbButtonModule, NbCardModule } from "@nebular/theme";
 import { EntityWallPost } from "./entity-wall-post.model";
 import { EntityWallLabels } from "./entity-wall-labels.model";

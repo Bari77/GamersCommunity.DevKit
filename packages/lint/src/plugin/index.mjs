@@ -6,7 +6,7 @@ import privateStateSignals from "./rules/private-state-signals.mjs";
 /** @type {import("eslint").ESLint.Plugin} */
 const plugin = {
     meta: {
-        name: "@bari77/eslint-plugin-gc",
+        name: "@gamerscommunity-dev/eslint-plugin-gc",
     },
     rules: {
         "filename-kebab-case": filenameKebabCase,

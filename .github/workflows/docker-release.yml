@@ -122,7 +122,7 @@ jobs:
           username: ${{ secrets.REGISTRY_USERNAME }}
           password: ${{ secrets.REGISTRY_PASSWORD }}
 
-      # GitHub Packages (Core NuGet, @bari77 npm) are read through a build secret: it never lands in a layer.
+      # GitHub Packages (Core NuGet, @gamerscommunity-dev npm) are read through a build secret: it never lands in a layer.
       - name: Build and push
         uses: docker/build-push-action@v6
         with:

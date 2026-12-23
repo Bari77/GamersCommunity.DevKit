@@ -1,5 +1,10 @@
 import { ChangeDetectionStrategy, Component, signal } from "@angular/core";
-import { RichContentComponent, RichEditorComponent, isRichHtmlBlank, stripRichHtmlPlainText } from "@bari77/gc-ui";
+import {
+    RichContentComponent,
+    RichEditorComponent,
+    isRichHtmlBlank,
+    stripRichHtmlPlainText,
+} from "@gamerscommunity-dev/gc-ui";
 import { ApiTableComponent } from "../../shared/api-table.component";
 import { ApiRow } from "../../shared/api-row.model";
 import { CodeBlockComponent } from "../../shared/code-block.component";
@@ -59,7 +64,7 @@ export class RichTextPageComponent {
 
     protected readonly contentHtml = `<gc-rich-content [html]="presentation" />`;
 
-    protected readonly utilsSnippet = `import { isRichHtmlBlank, stripRichHtmlPlainText } from '@bari77/gc-ui';
+    protected readonly utilsSnippet = `import { isRichHtmlBlank, stripRichHtmlPlainText } from '@gamerscommunity-dev/gc-ui';
 
 if (isRichHtmlBlank(draft)) {
     // traiter comme vide

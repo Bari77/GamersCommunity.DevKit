@@ -1,6 +1,6 @@
 # GamersCommunity.DevKit
 
-Local kit for game teams: DevGateway, npm packages (`@bari77/gc-*`), game scaffold CLI.
+Local kit for game teams: DevGateway, npm packages (`@gamerscommunity-dev/gc-*`), game scaffold CLI.
 
 ## Component gallery
 
@@ -21,17 +21,17 @@ plus a component holding its prose.
 ## Create a new game
 
 ```bash
-npx @bari77/gc-create-game StarCraft
+npx @gamerscommunity-dev/gc-create-game StarCraft
 # → shallow-clones GamersCommunity-Dev/Games.Template (main),
 #   renames Template → StarCraft, writes ./Games.StarCraft/
 ```
 
 Works from the parent folder or from an already-cloned `Games.StarCraft` that only has `.git` + a stub README.
 
-Requires `git` on PATH and a user `.npmrc` that points `@bari77` at GitHub Packages (`NODE_AUTH_TOKEN` with `read:packages`). `npx` does not see a game Front `.npmrc`. The template repo itself is public-cloneable over HTTPS once published.
+Requires `git` on PATH and a user `.npmrc` that points `@gamerscommunity-dev` at GitHub Packages (`NODE_AUTH_TOKEN` with `read:packages`). `npx` does not see a game Front `.npmrc`. The template repo itself is public-cloneable over HTTPS once published.
 
 ```
-@bari77:registry=https://npm.pkg.github.com
+@gamerscommunity-dev:registry=https://npm.pkg.github.com
 //npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
 ```
 
@@ -58,12 +58,12 @@ GitHub Packages authentication is required to restore `GamersCommunity.Core` (Nu
 No `file:` / sibling links. Use published versions:
 
 ```json
-"@bari77/gc-sdk": "1.0.0",
-"@bari77/gc-msw": "1.0.0",
-"@bari77/gc-playground": "1.0.0"
+"@gamerscommunity-dev/gc-sdk": "1.0.0",
+"@gamerscommunity-dev/gc-msw": "1.0.0",
+"@gamerscommunity-dev/gc-playground": "1.0.0"
 ```
 
 ```yaml
-image: ghcr.io/bari77/gc-devgateway:1.0.0
+image: ghcr.io/gamerscommunity-dev/gc-devgateway:1.0.0
 # or :latest
 ```

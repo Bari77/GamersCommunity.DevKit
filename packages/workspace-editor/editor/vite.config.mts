@@ -28,11 +28,11 @@ function posix(path: string): string {
     return path.replace(/\\/g, "/");
 }
 
-/** The staged copies of the `@bari77` packages the game front depends on, by package name. */
+/** The staged copies of the `@gamerscommunity-dev` packages the game front depends on, by package name. */
 function vendorPackages(vendorRoot: string): Record<string, string> {
     const entries = readdirSync(vendorRoot, { withFileTypes: true })
         .filter((entry) => entry.isDirectory() && existsSync(resolve(vendorRoot, entry.name, "src/index.ts")))
-        .map((entry) => [`@bari77/${entry.name}`, posix(resolve(vendorRoot, entry.name, "src"))] as const);
+        .map((entry) => [`@gamerscommunity-dev/${entry.name}`, posix(resolve(vendorRoot, entry.name, "src"))] as const);
 
     return Object.fromEntries(entries);
 }
@@ -240,7 +240,10 @@ export default defineConfig(({ mode }) => {
                     { find: new RegExp(`^${name}$`), replacement: `${src}/index.ts` },
                     { find: new RegExp(`^${name}/(.*)$`), replacement: `${src}/$1` },
                 ]),
-                { find: "@bari77/gc-theme", replacement: resolve(gameNodeModules, "@bari77/gc-theme/src/global.scss") },
+                {
+                    find: "@gamerscommunity-dev/gc-theme",
+                    replacement: resolve(gameNodeModules, "@gamerscommunity-dev/gc-theme/src/global.scss"),
+                },
             ],
         },
         css: {

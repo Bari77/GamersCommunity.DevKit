@@ -22,7 +22,7 @@ before(async () => {
     rmSync(GAME, { recursive: true, force: true });
     cpSync(join(import.meta.dirname, "game"), GAME, { recursive: true });
     for (const name of ["sdk", "theme", "ui", "widgets"]) {
-        cpSync(join(PACKAGE, "..", name), join(GAME, "node_modules/@bari77", `gc-${name}`), {
+        cpSync(join(PACKAGE, "..", name), join(GAME, "node_modules/@gamerscommunity-dev", `gc-${name}`), {
             recursive: true,
             filter: (source) => !["node_modules", "dist"].includes(basename(source)),
         });

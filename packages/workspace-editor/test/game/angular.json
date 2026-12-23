@@ -4,7 +4,7 @@
             "architect": {
                 "build": {
                     "options": {
-                        "styles": ["node_modules/@bari77/gc-theme/src/global.scss"]
+                        "styles": ["node_modules/@gamerscommunity-dev/gc-theme/src/global.scss"]
                     }
                 }
             }

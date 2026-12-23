@@ -8,7 +8,7 @@ import {
     WidgetSelectOption,
     WidgetWorkspace,
     WidgetWorkspaceComponent,
-} from "@bari77/gc-widgets";
+} from "@gamerscommunity-dev/gc-widgets";
 import { gameWorkspaceRegistries } from "virtual:game-editor-registry";
 import { WorkspaceConfigResponse } from "./workspace-config.types";
 import { WorkspaceLayoutsResponse } from "./workspace-layouts-response.types";

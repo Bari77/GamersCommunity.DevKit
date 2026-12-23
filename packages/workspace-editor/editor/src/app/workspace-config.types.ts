@@ -1,4 +1,4 @@
-import { WidgetCatalog, WidgetWorkspace } from "@bari77/gc-widgets";
+import { WidgetCatalog, WidgetWorkspace } from "@gamerscommunity-dev/gc-widgets";
 
 export interface WorkspaceConfigResponse {
     layout: WidgetWorkspace;

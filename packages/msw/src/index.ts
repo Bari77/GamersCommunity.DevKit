@@ -1,5 +1,5 @@
 import { http, HttpResponse, passthrough, JsonBodyType, RequestHandler } from "msw";
-import { joinApiUrl } from "@bari77/gc-sdk";
+import { joinApiUrl } from "@gamerscommunity-dev/gc-sdk";
 
 export function gatewayUrl(apiUrl: string, ms: string, resource: string, ...rest: (string | number)[]): string {
     return joinApiUrl(apiUrl, ms, resource, ...rest.map(String));

@@ -11,7 +11,7 @@ permissions:
 
 env:
   REGISTRY: ghcr.io
-  IMAGE_NAME: bari77/gc-devgateway
+  IMAGE_NAME: gamerscommunity-dev/gc-devgateway
 
 jobs:
   publish:
@@ -29,20 +29,20 @@ jobs:
         with:
           node-version: "20"
           registry-url: https://npm.pkg.github.com
-          scope: "@bari77"
+          scope: "@gamerscommunity-dev"
 
       # Bump versions before install so workspace deps never pin a missing registry version.
-      # Source packages use "@bari77/gc-sdk": "*" (workspace link); publish pins the exact tag version.
+      # Source packages use "@gamerscommunity-dev/gc-sdk": "*" (workspace link); publish pins the exact tag version.
       - name: Set npm package versions
         run: |
           VERSION="${{ steps.ver.outputs.version }}"
-          for ws in @bari77/gc-sdk @bari77/gc-msw @bari77/gc-playground @bari77/gc-ui @bari77/gc-widgets @bari77/gc-theme @bari77/gc-workspace-editor @bari77/gc-create-game @bari77/gc-lint; do
+          for ws in @gamerscommunity-dev/gc-sdk @gamerscommunity-dev/gc-msw @gamerscommunity-dev/gc-playground @gamerscommunity-dev/gc-ui @gamerscommunity-dev/gc-widgets @gamerscommunity-dev/gc-theme @gamerscommunity-dev/gc-workspace-editor @gamerscommunity-dev/gc-create-game @gamerscommunity-dev/gc-lint; do
             npm pkg set "version=${VERSION}" --workspace="$ws"
           done
-          npm pkg set "dependencies.@bari77/gc-sdk=${VERSION}" --workspace=@bari77/gc-msw
-          npm pkg set "dependencies.@bari77/gc-sdk=${VERSION}" --workspace=@bari77/gc-playground
-          npm pkg set "dependencies.@bari77/gc-widgets=${VERSION}" --workspace=@bari77/gc-workspace-editor
-          npm pkg set "peerDependencies.@bari77/gc-widgets=${VERSION}" --workspace=@bari77/gc-workspace-editor
+          npm pkg set "dependencies.@gamerscommunity-dev/gc-sdk=${VERSION}" --workspace=@gamerscommunity-dev/gc-msw
+          npm pkg set "dependencies.@gamerscommunity-dev/gc-sdk=${VERSION}" --workspace=@gamerscommunity-dev/gc-playground
+          npm pkg set "dependencies.@gamerscommunity-dev/gc-widgets=${VERSION}" --workspace=@gamerscommunity-dev/gc-workspace-editor
+          npm pkg set "peerDependencies.@gamerscommunity-dev/gc-widgets=${VERSION}" --workspace=@gamerscommunity-dev/gc-workspace-editor
 
       - name: Install workspaces
         run: npm install
@@ -55,16 +55,16 @@ jobs:
       - name: Publish npm packages
         run: |
           # sdk first — msw/playground depend on it
-          npm publish --workspace=@bari77/gc-sdk --access restricted
-          npm publish --workspace=@bari77/gc-msw --access restricted
-          npm publish --workspace=@bari77/gc-playground --access restricted
+          npm publish --workspace=@gamerscommunity-dev/gc-sdk --access restricted
+          npm publish --workspace=@gamerscommunity-dev/gc-msw --access restricted
+          npm publish --workspace=@gamerscommunity-dev/gc-playground --access restricted
           # gc-ui: ng-packagr écrit le paquet dans dist/ (FESM), pas le TypeScript source
           npm publish ./packages/ui/dist --access restricted
-          npm publish --workspace=@bari77/gc-widgets --access restricted
-          npm publish --workspace=@bari77/gc-theme --access restricted
-          npm publish --workspace=@bari77/gc-workspace-editor --access restricted
-          npm publish --workspace=@bari77/gc-create-game --access restricted
-          npm publish --workspace=@bari77/gc-lint --access restricted
+          npm publish --workspace=@gamerscommunity-dev/gc-widgets --access restricted
+          npm publish --workspace=@gamerscommunity-dev/gc-theme --access restricted
+          npm publish --workspace=@gamerscommunity-dev/gc-workspace-editor --access restricted
+          npm publish --workspace=@gamerscommunity-dev/gc-create-game --access restricted
+          npm publish --workspace=@gamerscommunity-dev/gc-lint --access restricted
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
@@ -86,7 +86,7 @@ jobs:
             ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ steps.ver.outputs.version }}
             ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:latest
           secrets: |
-            nuget_token=${{ secrets.GITHUB_TOKEN }}
+            nuget_token=${{ secrets.PACKAGES_READ_TOKEN || secrets.GITHUB_TOKEN }}
 
       # CHANGELOG.json is also what the documentation site renders, so a version cannot describe
       # itself differently in the release and in the docs.

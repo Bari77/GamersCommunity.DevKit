@@ -18,7 +18,7 @@ export class PersistencePageComponent {
     this.api.saveWorkspace(serializeWorkspace(next)).subscribe(() => this.workspace.set(next));
 }`;
 
-    protected readonly readSnippet = `import { parseWorkspace } from '@bari77/gc-widgets';
+    protected readonly readSnippet = `import { parseWorkspace } from '@gamerscommunity-dev/gc-widgets';
 
 const knownTypes = catalog.map((entry) => entry.type);
 
@@ -29,7 +29,7 @@ const workspace = parseWorkspace(
     knownTypes,             // écarte les widgets d'un type retiré
 );`;
 
-    protected readonly defaultSnippet = `import { addPage, addWidget, WIDGET_WORKSPACE_VERSION } from '@bari77/gc-widgets';
+    protected readonly defaultSnippet = `import { addPage, addWidget, WIDGET_WORKSPACE_VERSION } from '@gamerscommunity-dev/gc-widgets';
 
 let workspace: WidgetWorkspace = {
     version: WIDGET_WORKSPACE_VERSION,

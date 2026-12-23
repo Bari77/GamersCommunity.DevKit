@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from "@angular/core";
-import { ModalComponent } from "@bari77/gc-ui";
+import { ModalComponent } from "@gamerscommunity-dev/gc-ui";
 import { ApiTableComponent } from "../../shared/api-table.component";
 import { ApiRow } from "../../shared/api-row.model";
 import { DemoComponent } from "../../shared/demo.component";

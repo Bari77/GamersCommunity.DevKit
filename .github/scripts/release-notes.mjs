@@ -35,14 +35,14 @@ const lines = release
 lines.push(
     "",
     "## Packages npm (GitHub Packages)",
-    ...PACKAGES.map((name) => `- \`@bari77/${name}@${version}\``),
+    ...PACKAGES.map((name) => `- \`@gamerscommunity-dev/${name}@${version}\``),
     "",
     "## Image",
-    `- \`ghcr.io/bari77/gc-devgateway:${version}\``,
+    `- \`ghcr.io/gamerscommunity-dev/gc-devgateway:${version}\``,
     "",
     "## Scaffold a game",
     "```bash",
-    "npx @bari77/gc-create-game YourGame",
+    "npx @gamerscommunity-dev/gc-create-game YourGame",
     "```",
 );
 

@@ -1,6 +1,6 @@
 {
-    "name": "@bari77/gc-msw",
-    "version": "2.2.0",
+    "name": "@gamerscommunity-dev/gc-msw",
+    "version": "3.0.0",
     "description": "MSW helpers to mock GamersCommunity gateway routes",
     "type": "module",
     "main": "./src/index.ts",
@@ -22,7 +22,7 @@
         "url": "https://github.com/GamersCommunity-Dev/DevKit.git"
     },
     "dependencies": {
-        "@bari77/gc-sdk": "*"
+        "@gamerscommunity-dev/gc-sdk": "*"
     },
     "peerDependencies": {
         "msw": "^2.0.0"

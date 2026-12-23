@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component } from "@angular/core";
-import { SkeletonComponent } from "@bari77/gc-ui";
+import { SkeletonComponent } from "@gamerscommunity-dev/gc-ui";
 import { ApiTableComponent } from "../../shared/api-table.component";
 import { ApiRow } from "../../shared/api-row.model";
 import { CodeBlockComponent } from "../../shared/code-block.component";

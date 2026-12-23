@@ -1,6 +1,6 @@
 import { Component, computed, effect, inject, input, signal } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { PlayerMedia, PlayerMediaKind, PlayerMediaStores } from "@bari77/gc-sdk";
+import { PlayerMedia, PlayerMediaKind, PlayerMediaStores } from "@gamerscommunity-dev/gc-sdk";
 import { NbButtonModule, NbCheckboxModule, NbInputModule } from "@nebular/theme";
 import { DEFAULT_PLAYER_MEDIA_ADMIN_LABELS, PlayerMediaAdminLabels } from "../labels";
 
