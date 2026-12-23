@@ -8,7 +8,7 @@ module.exports = {
     requireConfig: "required",
     // No list to maintain: a repository is updated as soon as it has a renovate.json, as every game created from the template.
     autodiscover: true,
-    autodiscoverFilter: ["Bari77/GamersCommunity.*"],
+    autodiscoverFilter: ["GamersCommunity-Dev/*"],
     // GitHub Packages needs a token even to read: @bari77/gc-* (npm) and GamersCommunity.* (NuGet).
     hostRules: [
         { hostType: "npm", matchHost: "npm.pkg.github.com", token },

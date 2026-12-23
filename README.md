@@ -4,7 +4,7 @@ Local kit for game teams: DevGateway, npm packages (`@bari77/gc-*`), game scaffo
 
 ## Component gallery
 
-**https://bari77.github.io/GamersCommunity.DevKit/** — live demos, integration snippets and API tables
+**https://gamerscommunity-dev.github.io/DevKit/** — live demos, integration snippets and API tables
 for `gc-ui`, `gc-theme` and `gc-widgets`. Deployed from `main` by
 [`.github/workflows/docs.yml`](.github/workflows/docs.yml).
 
@@ -22,11 +22,11 @@ plus a component holding its prose.
 
 ```bash
 npx @bari77/gc-create-game StarCraft
-# → shallow-clones Bari77/GamersCommunity.Games.Template (main),
-#   renames Template → StarCraft, writes ./GamersCommunity.Games.StarCraft/
+# → shallow-clones GamersCommunity-Dev/Games.Template (main),
+#   renames Template → StarCraft, writes ./Games.StarCraft/
 ```
 
-Works from the parent folder or from an already-cloned `GamersCommunity.Games.StarCraft` that only has `.git` + a stub README.
+Works from the parent folder or from an already-cloned `Games.StarCraft` that only has `.git` + a stub README.
 
 Requires `git` on PATH and a user `.npmrc` that points `@bari77` at GitHub Packages (`NODE_AUTH_TOKEN` with `read:packages`). `npx` does not see a game Front `.npmrc`. The template repo itself is public-cloneable over HTTPS once published.
 
@@ -41,7 +41,7 @@ See [docs/RELEASE.md](docs/RELEASE.md) — **tag `vX.Y.Z` → Release + npm + GH
 
 Architecture: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
-Test quality of the backends: summary of the latest [Test quality run](https://github.com/Bari77/GamersCommunity.DevKit/actions/workflows/test-quality.yml), every Sunday. Only the backends that changed since their last measure run again.
+Test quality of the backends: summary of the latest [Test quality run](https://github.com/GamersCommunity-Dev/DevKit/actions/workflows/test-quality.yml), every Sunday. Only the backends that changed since their last measure run again.
 
 ## Developing DevKit (leads)
 

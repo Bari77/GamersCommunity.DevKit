@@ -58,7 +58,7 @@
     },
     "repository": {
         "type": "git",
-        "url": "git+https://github.com/Bari77/GamersCommunity.DevKit.git"
+        "url": "git+https://github.com/GamersCommunity-Dev/DevKit.git"
     },
     "license": "UNLICENSED"
 }

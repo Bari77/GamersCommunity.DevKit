@@ -8,7 +8,6 @@ import { createHash } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 
 const { GITHUB_REPOSITORY_OWNER: owner, GH_TOKEN: token, GITHUB_API_URL: api = "https://api.github.com" } = process.env;
-const PREFIX = "GamersCommunity.";
 const CONFIG = /^([^/]+)\/stryker-config\.json$/;
 
 // What the score of a backend does not depend on.
@@ -22,7 +21,7 @@ for (const repository of await listRepositories()) {
     const tests = tree.map((file) => CONFIG.exec(file.path)?.[1]).find(Boolean);
     if (!tests) continue;
 
-    const repo = repository.name.slice(PREFIX.length);
+    const repo = repository.name;
     const fingerprint = fingerprintOf(tree);
     const changed = process.env.MEASURE_ALL === "true" || previous[repo]?.fingerprint !== fingerprint;
     plan.push({ repo, tests, fingerprint, changed, previous: previous[repo] });
@@ -45,7 +44,7 @@ async function listRepositories() {
     const found = [];
     for (let page = 1; ; page++) {
         const repositories = await get(`/users/${owner}/repos?per_page=100&sort=full_name&page=${page}`);
-        found.push(...repositories.filter(({ name, archived }) => name.startsWith(PREFIX) && !archived));
+        found.push(...repositories.filter(({ archived }) => !archived));
         if (repositories.length < 100) return found;
     }
 }

@@ -115,7 +115,7 @@ section above.
 
 ```bash
 npx @bari77/gc-create-game YourGame
-# clones Bari77/GamersCommunity.Games.Template (main), renames Template → YourGame
+# clones GamersCommunity-Dev/Games.Template (main), renames Template → YourGame
 # existing empty GitHub clone (`.git` + stub README) is reused
 ```
 

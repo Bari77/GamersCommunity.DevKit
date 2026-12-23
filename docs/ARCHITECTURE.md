@@ -46,7 +46,7 @@ Federation (no iframes): [FEDERATION.md](./FEDERATION.md).
 
 ## Scaffold flow
 
-`gc-create-game` shallow-clones `https://github.com/Bari77/GamersCommunity.Games.Template.git` (`main`), strips `.git`, then rewrites identity (`Template` → game Pascal, `template` → id/kebab/camel, ports, queue, compose name, CSS prefix). Runtime no longer depends on `templates/game` inside DevKit.
+`gc-create-game` shallow-clones `https://github.com/GamersCommunity-Dev/Games.Template.git` (`main`), strips `.git`, then rewrites identity (`Template` → game Pascal, `template` → id/kebab/camel, ports, queue, compose name, CSS prefix). Runtime no longer depends on `templates/game` inside DevKit.
 
 ## DevGateway flow
 
