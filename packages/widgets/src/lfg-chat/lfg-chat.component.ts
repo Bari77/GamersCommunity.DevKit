@@ -2,6 +2,7 @@ import { DatePipe, NgTemplateOutlet } from "@angular/common";
 import {
     afterRenderEffect,
     Component,
+    computed,
     contentChild,
     ElementRef,
     input,
@@ -12,12 +13,13 @@ import {
 import { FormsModule } from "@angular/forms";
 import { RouterLink } from "@angular/router";
 import { SkeletonComponent } from "@gamerscommunity-dev/gc-ui";
-import { NbChatModule, NbSelectModule } from "@nebular/theme";
+import { NbChatModule, NbIconModule, NbSelectModule, NbTooltipModule } from "@nebular/theme";
 import { LfgChatMessage } from "./lfg-chat-message.model";
 import { LfgChatPosterOption } from "./lfg-chat-poster-option.model";
 import { LfgChatLabels } from "./lfg-chat-labels.model";
 import { LfgChatLeadingDirective } from "./lfg-chat-leading.directive";
 import { LfgChatMetaDirective } from "./lfg-chat-meta.directive";
+import { toLfgChatRows } from "./lfg-chat-rows.util";
 
 const NEAR_BOTTOM_PX = 48;
 const NEAR_TOP_PX = 48;
@@ -39,6 +41,13 @@ export const DEFAULT_LFG_CHAT_LABELS: LfgChatLabels = {
     loginHint: " to join the global LFG chat.",
     loginHref: "/users/login",
     delete: "Delete",
+    report: "Report",
+    reported: "Reported",
+    confirmDelete: "Delete?",
+    confirmReport: "Report?",
+    confirm: "Confirm",
+    cancel: "Cancel",
+    deleted: "Message deleted by a moderator",
 };
 
 /**
@@ -48,7 +57,17 @@ export const DEFAULT_LFG_CHAT_LABELS: LfgChatLabels = {
 @Component({
     standalone: true,
     selector: "gc-lfg-chat",
-    imports: [DatePipe, FormsModule, NgTemplateOutlet, RouterLink, NbChatModule, NbSelectModule, SkeletonComponent],
+    imports: [
+        DatePipe,
+        FormsModule,
+        NgTemplateOutlet,
+        RouterLink,
+        NbChatModule,
+        NbIconModule,
+        NbSelectModule,
+        NbTooltipModule,
+        SkeletonComponent,
+    ],
     templateUrl: "./lfg-chat.component.html",
     styleUrl: "./lfg-chat.component.scss",
 })
@@ -66,18 +85,27 @@ export class LfgChatComponent {
     public readonly showPosterPicker = input(false);
     public readonly posterOptions = input<LfgChatPosterOption[]>([]);
     public readonly selectedPosterId = input<string | null>(null);
-    /** Shows a delete button on every message, for moderators. */
+    /** Shows a delete icon next to every message, for moderators. */
     public readonly canDelete = input(false);
+    /** Shows a report icon next to the messages of the others. */
+    public readonly canReport = input(false);
+    /** Text put back in the composer, e.g. a message that was refused. */
+    public readonly draft = input("");
     public readonly labels = input<Partial<LfgChatLabels>>({});
 
     public readonly send = output<string>();
     public readonly requestOlder = output<void>();
     public readonly selectPoster = output<string>();
+    /** Emitted once the visitor has confirmed. */
     public readonly removeClick = output<LfgChatMessage>();
+    /** Emitted once the visitor has confirmed. */
+    public readonly reportClick = output<LfgChatMessage>();
 
     protected readonly messagePlaceholders = [0, 1, 2, 3];
     protected readonly stickToBottom = signal(true);
     protected readonly pendingBelowCount = signal(0);
+    protected readonly rows = computed(() => toLfgChatRows(this.messages()));
+    protected readonly confirming = signal<{ publicId: string; action: "delete" | "report" } | null>(null);
 
     protected readonly leadingSlot = contentChild(LfgChatLeadingDirective);
     protected readonly metaSlot = contentChild(LfgChatMetaDirective);
@@ -139,6 +167,20 @@ export class LfgChatComponent {
 
     protected get resolvedLabels(): LfgChatLabels {
         return { ...DEFAULT_LFG_CHAT_LABELS, ...this.labels() };
+    }
+
+    protected ask(message: LfgChatMessage, action: "delete" | "report"): void {
+        this.confirming.set({ publicId: message.publicId, action });
+    }
+
+    protected confirm(message: LfgChatMessage): void {
+        const action = this.confirming()?.action;
+        this.confirming.set(null);
+        if (action === "delete") {
+            this.removeClick.emit(message);
+        } else if (action === "report") {
+            this.reportClick.emit(message);
+        }
     }
 
     protected onChatSend(event: { message: string; files: File[] }): void {

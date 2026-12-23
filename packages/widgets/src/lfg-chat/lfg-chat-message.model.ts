@@ -6,6 +6,10 @@ export interface LfgChatMessage {
     handleLabel: string;
     initial: string;
     isMine: boolean;
+    /** Shown as a card saying so; consecutive ones share a single card. */
+    isDeleted?: boolean;
+    /** Already reported by this visitor: the report icon stays lit. */
+    isReported?: boolean;
     /** Shown when no leading template is projected. */
     avatarUrl?: string | null;
     /** Optional muted meta line under the sender (e.g. region / role). */

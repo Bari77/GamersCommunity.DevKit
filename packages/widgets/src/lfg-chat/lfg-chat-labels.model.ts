@@ -14,4 +14,13 @@ export interface LfgChatLabels {
     loginHint: string;
     loginHref: string;
     delete?: string;
+    report?: string;
+    /** Tooltip once the message is reported. */
+    reported?: string;
+    confirmDelete?: string;
+    confirmReport?: string;
+    confirm?: string;
+    cancel?: string;
+    /** Card shown in place of a deleted message. */
+    deleted?: string;
 }

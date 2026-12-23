@@ -1,8 +1,10 @@
+@let copy = resolvedLabels;
+
 <section class="gc-lfg-chat">
     <header class="gc-lfg-chat__header">
         <h2 class="gc-lfg-chat__title gc-display">{{ title() }}</h2>
         @if (isLive()) {
-            <span class="gc-lfg-chat__live">{{ resolvedLabels.live }}</span>
+            <span class="gc-lfg-chat__live">{{ copy.live }}</span>
         }
     </header>
 
@@ -28,75 +30,145 @@
             </div>
         } @else {
             @if (loadingOlder()) {
-                <p class="gc-lfg-chat__hint gc-lfg-chat__hint--compact">{{ resolvedLabels.loadingOlder }}</p>
+                <p class="gc-lfg-chat__hint gc-lfg-chat__hint--compact">{{ copy.loadingOlder }}</p>
             }
 
             <div #viewport class="gc-lfg-chat__messages" (scroll)="onViewportScroll()">
                 @if (messages().length === 0) {
-                    <p class="gc-lfg-chat__empty">{{ resolvedLabels.empty }}</p>
+                    <p class="gc-lfg-chat__empty">{{ copy.empty }}</p>
                 }
-                @for (message of messages(); track message.publicId) {
-                    <article class="gc-lfg-chat__bubble" [class.is-mine]="message.isMine">
-                        @if (leadingSlot(); as leading) {
-                            <ng-container
-                                [ngTemplateOutlet]="leading.template"
-                                [ngTemplateOutletContext]="{ $implicit: message }"
-                            />
-                        } @else if (message.avatarUrl) {
-                            <img class="gc-lfg-chat__bubble-avatar" [src]="message.avatarUrl" alt="" />
-                        } @else {
-                            <span
-                                class="gc-lfg-chat__bubble-avatar gc-lfg-chat__bubble-avatar--fallback"
-                                aria-hidden="true"
-                            >
-                                {{ message.initial }}
-                            </span>
-                        }
-                        <div class="gc-lfg-chat__bubble-body">
-                            @if (message.senderLink; as link) {
-                                <a class="gc-lfg-chat__bubble-sender" [routerLink]="link">{{ message.handleLabel }}</a>
-                            } @else {
-                                <span class="gc-lfg-chat__bubble-sender gc-lfg-chat__bubble-sender--static">
-                                    {{ message.handleLabel }}
-                                </span>
+                @for (row of rows(); track row.message.publicId) {
+                    @let message = row.message;
+                    @if (row.deletedCount > 0) {
+                        <p class="gc-lfg-chat__deleted">
+                            <nb-icon icon="slash-outline" pack="eva" aria-hidden="true" />
+                            <span>{{ copy.deleted }}</span>
+                            @if (row.deletedCount > 1) {
+                                <span class="gc-lfg-chat__deleted-count">×{{ row.deletedCount }}</span>
                             }
-                            @if (metaSlot(); as meta) {
+                        </p>
+                    } @else {
+                        <article class="gc-lfg-chat__bubble" [class.is-mine]="message.isMine">
+                            @if (leadingSlot(); as leading) {
                                 <ng-container
-                                    [ngTemplateOutlet]="meta.template"
+                                    [ngTemplateOutlet]="leading.template"
                                     [ngTemplateOutletContext]="{ $implicit: message }"
                                 />
-                            } @else if (message.metaParts?.length) {
-                                <p class="gc-lfg-chat__bubble-meta">
-                                    @for (part of message.metaParts; track $index; let last = $last) {
-                                        <span>{{ part }}</span>
-                                        @if (!last) {
-                                            <span aria-hidden="true">·</span>
-                                        }
-                                    }
-                                </p>
+                            } @else if (message.avatarUrl) {
+                                <img class="gc-lfg-chat__bubble-avatar" [src]="message.avatarUrl" alt="" />
+                            } @else {
+                                <span
+                                    class="gc-lfg-chat__bubble-avatar gc-lfg-chat__bubble-avatar--fallback"
+                                    aria-hidden="true"
+                                >
+                                    {{ message.initial }}
+                                </span>
                             }
-                            <p class="gc-lfg-chat__bubble-text">{{ message.body }}</p>
-                            <footer class="gc-lfg-chat__bubble-foot">
-                                <time class="gc-lfg-chat__bubble-date">{{ message.creationDate | date: "short" }}</time>
-                                @if (canDelete()) {
+                            <div class="gc-lfg-chat__bubble-body">
+                                @if (message.senderLink; as link) {
+                                    <a class="gc-lfg-chat__bubble-sender" [routerLink]="link">
+                                        {{ message.handleLabel }}
+                                    </a>
+                                } @else {
+                                    <span class="gc-lfg-chat__bubble-sender gc-lfg-chat__bubble-sender--static">
+                                        {{ message.handleLabel }}
+                                    </span>
+                                }
+                                @if (metaSlot(); as meta) {
+                                    <ng-container
+                                        [ngTemplateOutlet]="meta.template"
+                                        [ngTemplateOutletContext]="{ $implicit: message }"
+                                    />
+                                } @else if (message.metaParts?.length) {
+                                    <p class="gc-lfg-chat__bubble-meta">
+                                        @for (part of message.metaParts; track $index; let last = $last) {
+                                            <span>{{ part }}</span>
+                                            @if (!last) {
+                                                <span aria-hidden="true">·</span>
+                                            }
+                                        }
+                                    </p>
+                                }
+                                <p class="gc-lfg-chat__bubble-text">{{ message.body }}</p>
+                                <footer class="gc-lfg-chat__bubble-foot">
+                                    <time class="gc-lfg-chat__bubble-date">
+                                        {{ message.creationDate | date: "short" }}
+                                    </time>
+                                </footer>
+                            </div>
+                            @let reportable = canReport() && !message.isMine;
+                            @if (confirming()?.publicId === message.publicId) {
+                                <div
+                                    class="gc-lfg-chat__actions gc-lfg-chat__actions--confirm"
+                                    role="group"
+                                    [attr.aria-label]="message.handleLabel"
+                                >
+                                    <span>
+                                        {{
+                                            confirming()?.action === "delete" ? copy.confirmDelete : copy.confirmReport
+                                        }}
+                                    </span>
                                     <button
                                         type="button"
-                                        class="gc-lfg-chat__bubble-delete"
-                                        [attr.aria-label]="resolvedLabels.delete + ' – ' + message.handleLabel"
-                                        (click)="removeClick.emit(message)"
+                                        class="gc-lfg-chat__action"
+                                        [class.gc-lfg-chat__action--delete]="confirming()?.action === 'delete'"
+                                        [class.gc-lfg-chat__action--report]="confirming()?.action === 'report'"
+                                        [nbTooltip]="copy.confirm ?? ''"
+                                        [attr.aria-label]="copy.confirm"
+                                        (click)="confirm(message)"
                                     >
-                                        {{ resolvedLabels.delete }}
+                                        <nb-icon icon="checkmark-outline" pack="eva" />
                                     </button>
-                                }
-                            </footer>
-                        </div>
-                    </article>
+                                    <button
+                                        type="button"
+                                        class="gc-lfg-chat__action"
+                                        [nbTooltip]="copy.cancel ?? ''"
+                                        [attr.aria-label]="copy.cancel"
+                                        (click)="confirming.set(null)"
+                                    >
+                                        <nb-icon icon="close-outline" pack="eva" />
+                                    </button>
+                                </div>
+                            } @else if (reportable || canDelete()) {
+                                <div class="gc-lfg-chat__actions">
+                                    @if (reportable) {
+                                        <button
+                                            type="button"
+                                            class="gc-lfg-chat__action gc-lfg-chat__action--report"
+                                            [class.is-done]="message.isReported"
+                                            [attr.aria-disabled]="message.isReported ? 'true' : null"
+                                            [nbTooltip]="(message.isReported ? copy.reported : copy.report) ?? ''"
+                                            [attr.aria-label]="
+                                                (message.isReported ? copy.reported : copy.report) +
+                                                ' – ' +
+                                                message.handleLabel
+                                            "
+                                            (click)="message.isReported || ask(message, 'report')"
+                                        >
+                                            <nb-icon [icon]="message.isReported ? 'info' : 'info-outline'" pack="eva" />
+                                        </button>
+                                    }
+                                    @if (canDelete()) {
+                                        <button
+                                            type="button"
+                                            class="gc-lfg-chat__action gc-lfg-chat__action--delete"
+                                            [nbTooltip]="copy.delete ?? ''"
+                                            [attr.aria-label]="copy.delete + ' – ' + message.handleLabel"
+                                            (click)="ask(message, 'delete')"
+                                        >
+                                            <nb-icon icon="trash-2-outline" pack="eva" />
+                                        </button>
+                                    }
+                                </div>
+                            }
+                        </article>
+                    }
                 }
             </div>
 
             @if (pendingBelowCount() > 0) {
                 <button type="button" class="gc-lfg-chat__jump" (click)="jumpToLatest()">
-                    {{ resolvedLabels.newMessages }}
+                    {{ copy.newMessages }}
                     <span class="gc-lfg-chat__jump-count">{{ pendingBelowCount() }}</span>
                 </button>
             }
@@ -104,7 +176,7 @@
             @if (showPosterPicker() && posterOptions().length > 1) {
                 <nb-select
                     class="gc-lfg-chat__poster-picker"
-                    [placeholder]="resolvedLabels.posterPickerPlaceholder"
+                    [placeholder]="copy.posterPickerPlaceholder"
                     [selected]="selectedPosterId()"
                     (selectedChange)="selectPoster.emit($event)"
                 >
@@ -118,37 +190,38 @@
 
             @switch (composerState()) {
                 @case ("muted") {
-                    <p class="gc-lfg-chat__muted">{{ resolvedLabels.muted }}</p>
+                    <p class="gc-lfg-chat__muted">{{ copy.muted }}</p>
                 }
                 @case ("noPoster") {
-                    <p class="gc-lfg-chat__hint">{{ resolvedLabels.noPoster }}</p>
+                    <p class="gc-lfg-chat__hint">{{ copy.noPoster }}</p>
                 }
                 @case ("cooldown") {
                     <p class="gc-lfg-chat__cooldown" role="status">
-                        <span>{{ resolvedLabels.cooldown }}</span>
+                        <span>{{ copy.cooldown }}</span>
                         {{ cooldownSeconds() }}s
-                        <span>{{ resolvedLabels.cooldownHint }}</span>
+                        <span>{{ copy.cooldownHint }}</span>
                     </p>
                 }
                 @case ("ready") {
                     <nb-chat class="gc-lfg-chat__composer" status="basic">
                         <nb-chat-form
                             [dropFiles]="false"
-                            [messagePlaceholder]="resolvedLabels.composePlaceholder"
+                            [message]="draft()"
+                            [messagePlaceholder]="copy.composePlaceholder"
                             (send)="onChatSend($event)"
                         />
                     </nb-chat>
                 }
                 @case ("pickPoster") {
-                    <p class="gc-lfg-chat__hint">{{ resolvedLabels.pickPoster }}</p>
+                    <p class="gc-lfg-chat__hint">{{ copy.pickPoster }}</p>
                 }
                 @case ("needsSheet") {
                     <ng-content select="[gcLfgChatNeedsSheet]" />
                 }
                 @case ("login") {
                     <p class="gc-lfg-chat__login-hint">
-                        <a [href]="resolvedLabels.loginHref">{{ resolvedLabels.login }}</a>
-                        <span>{{ resolvedLabels.loginHint }}</span>
+                        <a [href]="copy.loginHref">{{ copy.login }}</a>
+                        <span>{{ copy.loginHint }}</span>
                     </p>
                 }
             }

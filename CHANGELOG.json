@@ -2,7 +2,7 @@
     {
         "version": "3.1.0",
         "date": "2026-12-23",
-        "summary": "Site and game moderators can delete the posts of a wall and the messages of a public chat.",
+        "summary": "Site and game moderators can delete the posts of a wall and the messages of a public chat; players can report a chat message.",
         "changes": [
             {
                 "package": "gc-sdk",
@@ -12,7 +12,12 @@
             {
                 "package": "gc-widgets",
                 "kind": "added",
-                "text": "gc-entity-wall: canDeleteAny shows Delete on every post without opening the review queue. gc-lfg-chat: canDelete shows Delete on every message and removeClick reports it; label delete."
+                "text": "gc-entity-wall: canDeleteAny shows Delete on every post without opening the review queue."
+            },
+            {
+                "package": "gc-widgets",
+                "kind": "added",
+                "text": "gc-lfg-chat: canDelete and canReport show icons next to the messages, with a tooltip and a confirmation; removeClick and reportClick follow it. A message with isDeleted becomes a card, and draft fills the composer."
             },
             {
                 "package": "gc-widgets",
@@ -193,7 +198,6 @@
             }
         ]
     },
-
     {
         "version": "1.0.2",
         "date": "2026-09-24",
@@ -206,7 +210,6 @@
             }
         ]
     },
-
     {
         "version": "1.0.1",
         "date": "2026-09-24",

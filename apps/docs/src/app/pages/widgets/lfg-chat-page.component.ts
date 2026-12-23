@@ -40,6 +40,8 @@ export interface LfgChatMessage {
   handleLabel: string;
   initial: string;
   isMine: boolean;
+  isDeleted?: boolean;
+  isReported?: boolean;
   avatarUrl?: string | null;
   metaParts?: string[];
   senderLink?: unknown[] | null;
@@ -85,7 +87,24 @@ export interface LfgChatMessage {
             default: "null",
             description: "Option sélectionnée.",
         },
-        { name: "canDelete", type: "boolean", default: "false", description: "Bouton supprimer sur chaque message." },
+        {
+            name: "canDelete",
+            type: "boolean",
+            default: "false",
+            description: "Icône supprimer à côté de chaque message.",
+        },
+        {
+            name: "canReport",
+            type: "boolean",
+            default: "false",
+            description: "Icône signaler à côté des messages des autres.",
+        },
+        {
+            name: "draft",
+            type: "string",
+            default: "''",
+            description: "Texte remis dans le composer, par exemple un message refusé.",
+        },
         {
             name: "labels",
             type: "Partial<LfgChatLabels>",
@@ -98,6 +117,7 @@ export interface LfgChatMessage {
         { name: "send", type: "string", description: "Corps du message à publier." },
         { name: "requestOlder", type: "void", description: "Charger la page précédente." },
         { name: "selectPoster", type: "string", description: "publicId choisi dans le picker." },
-        { name: "removeClick", type: "LfgChatMessage", description: "Suppression d’un message." },
+        { name: "removeClick", type: "LfgChatMessage", description: "Suppression confirmée d’un message." },
+        { name: "reportClick", type: "LfgChatMessage", description: "Signalement confirmé d’un message." },
     ];
 }
