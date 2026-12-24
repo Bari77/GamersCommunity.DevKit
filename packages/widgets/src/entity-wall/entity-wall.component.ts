@@ -1,9 +1,17 @@
 import { DatePipe, NgTemplateOutlet } from "@angular/common";
-import { Component, contentChild, input, output, signal } from "@angular/core";
+import { Component, computed, contentChild, input, output, signal } from "@angular/core";
 import { RouterLink } from "@angular/router";
-import { RichContentComponent, SkeletonComponent, SkeletonTextComponent } from "@gamerscommunity-dev/gc-ui";
+import {
+    ConductDialogComponent,
+    ConductReason,
+    RichContentComponent,
+    SkeletonComponent,
+    SkeletonTextComponent,
+    stripRichHtmlPlainText,
+} from "@gamerscommunity-dev/gc-ui";
 import { NbButtonModule, NbCardModule } from "@nebular/theme";
 import { EntityWallPost } from "./entity-wall-post.model";
+import { EntityWallRemoval } from "./entity-wall-removal.model";
 import { EntityWallLabels } from "./entity-wall-labels.model";
 import { EntityWallEditDirective } from "./entity-wall-edit.directive";
 import { EntityWallExtrasDirective } from "./entity-wall-extras.directive";
@@ -25,6 +33,7 @@ export const DEFAULT_ENTITY_WALL_LABELS: EntityWallLabels = {
     standalone: true,
     selector: "gc-entity-wall",
     imports: [
+        ConductDialogComponent,
         DatePipe,
         NgTemplateOutlet,
         RouterLink,
@@ -53,12 +62,23 @@ export class EntityWallComponent {
     public readonly queuedNotice = input(false);
     public readonly labels = input<Partial<EntityWallLabels>>({});
 
+    /**
+     * Asks for the broken rule before someone deletes the post of another. The answer comes through
+     * {@link removeDecision} instead of {@link removeClick}. Needs a game on Core 10.17.
+     */
+    public readonly askReason = input(false);
+
     public readonly loadMoreClick = output<void>();
     public readonly moderateClick = output<{ post: EntityWallPost; approve: boolean }>();
     public readonly removeClick = output<EntityWallPost>();
+    /** Only with {@link askReason}. */
+    public readonly removeDecision = output<EntityWallRemoval>();
     public readonly editStart = output<EntityWallPost>();
 
     protected readonly editingId = signal<string | null>(null);
+    /** Post the dialog is about. */
+    protected readonly asked = signal<EntityWallPost | null>(null);
+    protected readonly askedText = computed(() => stripRichHtmlPlainText(this.asked()?.body ?? ""));
     protected readonly postPlaceholders = [0, 1, 2];
 
     protected readonly editSlot = contentChild(EntityWallEditDirective);
@@ -79,6 +99,24 @@ export class EntityWallComponent {
     protected startEdit(post: EntityWallPost): void {
         this.editingId.set(post.publicId);
         this.editStart.emit(post);
+    }
+
+    protected remove(post: EntityWallPost): void {
+        if (!this.askReason()) {
+            this.removeClick.emit(post);
+        } else if (this.isAuthor(post)) {
+            this.removeDecision.emit({ post, reason: null });
+        } else {
+            this.asked.set(post);
+        }
+    }
+
+    protected decide(reason: ConductReason): void {
+        const post = this.asked();
+        this.asked.set(null);
+        if (post) {
+            this.removeDecision.emit({ post, reason });
+        }
     }
 
     protected canDelete(post: EntityWallPost): boolean {

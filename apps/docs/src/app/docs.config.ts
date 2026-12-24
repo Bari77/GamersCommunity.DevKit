@@ -157,6 +157,16 @@ export const docsSections: DocsSection[] = [
                     import("./pages/ui/decision-prompt-page.component").then((m) => m.DecisionPromptPageComponent),
             },
             {
+                path: "conduct-dialog",
+                label: "Conduct dialog",
+                selector: "gc-conduct-dialog",
+                summary: "Règle enfreinte et explication, avant un signalement ou une suppression par un modérateur.",
+                symbols: ["ConductDialogComponent", "CONDUCT_LABELS", "CONDUCT_RULES", "DEFAULT_CONDUCT_LABELS"],
+                typeSymbols: ["ConductDialogCopy", "ConductLabels", "ConductReason", "ConductRule"],
+                load: () =>
+                    import("./pages/ui/conduct-dialog-page.component").then((m) => m.ConductDialogPageComponent),
+            },
+            {
                 path: "create-wall",
                 label: "Create wall",
                 selector: "gc-create-wall",
@@ -242,8 +252,16 @@ export const docsSections: DocsSection[] = [
                 path: "built-in",
                 label: "Widgets fournis",
                 summary: "Liste de liens, galerie et lecteur Twitch prêts à brancher.",
-                symbols: ["LinkListComponent", "MediaGalleryComponent", "TwitchEmbedComponent"],
-                typeSymbols: ["GcGalleryItem", "GcLink"],
+                symbols: [
+                    "LinkListComponent",
+                    "MediaGalleryComponent",
+                    "TwitchEmbedComponent",
+                    "ExternalPlayerComponent",
+                    "EmbedConsentService",
+                    "EMBED_LABELS",
+                    "DEFAULT_EMBED_LABELS",
+                ],
+                typeSymbols: ["EmbedLabels", "EmbedProvider", "GcGalleryItem", "GcLink"],
                 load: () => import("./pages/widgets/built-in-page.component").then((m) => m.BuiltInPageComponent),
             },
             {
@@ -257,7 +275,7 @@ export const docsSections: DocsSection[] = [
                     "EntityWallEditDirective",
                     "EntityWallExtrasDirective",
                 ],
-                typeSymbols: ["EntityWallPost", "EntityWallLabels"],
+                typeSymbols: ["EntityWallPost", "EntityWallLabels", "EntityWallRemoval"],
                 load: () => import("./pages/widgets/entity-wall-page.component").then((m) => m.EntityWallPageComponent),
             },
             {
@@ -272,7 +290,7 @@ export const docsSections: DocsSection[] = [
                     "LfgChatNeedsSheetDirective",
                     "LfgChatPublishErrorDirective",
                 ],
-                typeSymbols: ["LfgChatMessage", "LfgChatLabels", "LfgChatComposerState"],
+                typeSymbols: ["LfgChatDecision", "LfgChatMessage", "LfgChatLabels", "LfgChatComposerState"],
                 load: () => import("./pages/widgets/lfg-chat-page.component").then((m) => m.LfgChatPageComponent),
             },
             {

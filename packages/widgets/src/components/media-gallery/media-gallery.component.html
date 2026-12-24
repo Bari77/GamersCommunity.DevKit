@@ -87,13 +87,7 @@
         @for (video of videos(); track video.url) {
             <figure class="gc-gallery__cell">
                 @if (video.embed; as embed) {
-                    <iframe
-                        class="gc-gallery__frame"
-                        [src]="embed"
-                        [title]="video.title"
-                        allowfullscreen
-                        referrerpolicy="strict-origin"
-                    ></iframe>
+                    <gc-external-player [url]="embed" [title]="video.title" />
                 } @else {
                     <video class="gc-gallery__frame" [src]="video.url" controls preload="metadata"></video>
                 }

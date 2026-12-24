@@ -1,0 +1,55 @@
+<gc-modal [open]="open()" [ariaLabel]="copy().heading" [dismissible]="!busy()" (dismissed)="dismissed.emit()">
+    <form class="gc-conduct" (submit)="submit($event)">
+        <h2 class="gc-conduct__heading">{{ copy().heading }}</h2>
+
+        @if (quote()) {
+            <blockquote class="gc-conduct__quote">{{ quote() }}</blockquote>
+        }
+
+        <fieldset class="gc-conduct__rules">
+            <legend>{{ copy().ruleLegend }}</legend>
+            @for (code of rules; track code) {
+                <label class="gc-conduct__rule">
+                    <input
+                        type="radio"
+                        [name]="id"
+                        [value]="code"
+                        [checked]="rule() === code"
+                        [disabled]="busy()"
+                        (change)="rule.set(code)"
+                    />
+                    <span>{{ labels.rules[code] }}</span>
+                </label>
+            }
+        </fieldset>
+
+        <div class="gc-conduct__field">
+            <label [attr.for]="id + '-text'">{{ copy().textLabel }}</label>
+            <textarea
+                rows="3"
+                [id]="id + '-text'"
+                [attr.aria-describedby]="id + '-hint'"
+                [attr.maxlength]="maxLength()"
+                [value]="text()"
+                [disabled]="busy()"
+                (input)="onText($event)"
+            ></textarea>
+            <p class="gc-conduct__hint" [id]="id + '-hint'">{{ copy().textHint }}</p>
+        </div>
+
+        <div class="gc-conduct__actions">
+            <button type="button" class="gc-conduct__button" [disabled]="busy()" (click)="dismissed.emit()">
+                {{ labels.cancel }}
+            </button>
+            <button
+                type="submit"
+                class="gc-conduct__button gc-conduct__button--submit"
+                [class.gc-conduct__button--removal]="purpose() === 'removal'"
+                [disabled]="!canSubmit()"
+                [attr.aria-busy]="busy() ? 'true' : null"
+            >
+                {{ copy().submit }}
+            </button>
+        </div>
+    </form>
+</gc-modal>

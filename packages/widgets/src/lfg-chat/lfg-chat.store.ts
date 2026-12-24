@@ -1,5 +1,6 @@
 import { computed, inject, Injectable, signal } from "@angular/core";
 import { GameMembershipStore, PlatformSession } from "@gamerscommunity-dev/gc-sdk";
+import { ConductReason } from "@gamerscommunity-dev/gc-ui";
 import { firstValueFrom } from "rxjs";
 import { LfgAdCreateRequestDto } from "./lfg-ad-create-request.dto";
 import { LfgAd } from "./lfg-ad.model";
@@ -219,11 +220,11 @@ export abstract class LfgChatStore<
     }
 
     /** A refusal is shown by the shell, and the message then stays in the thread. */
-    public async remove(publicId: string): Promise<void> {
+    public async remove(publicId: string, reason?: ConductReason | null): Promise<void> {
         const target = this.$messages().find((ad) => ad.publicId === publicId);
         const byAuthor = target?.isMine(this.session()?.publicId, this.playerPublicId()) ?? false;
         try {
-            await firstValueFrom(this.ads.remove(publicId));
+            await firstValueFrom(this.ads.remove(publicId, reason));
             this.takeOff(publicId, byAuthor);
         } catch (err: unknown) {
             this.dropIfGone(publicId, err);
@@ -235,9 +236,9 @@ export abstract class LfgChatStore<
     }
 
     /** The shell confirms a report, or shows why it failed. */
-    public async report(publicId: string): Promise<void> {
+    public async report(publicId: string, reason?: ConductReason | null): Promise<void> {
         try {
-            await firstValueFrom(this.ads.report(publicId));
+            await firstValueFrom(this.ads.report(publicId, reason));
             this.$reported.update((current) => new Set(current).add(publicId));
         } catch (err: unknown) {
             this.dropIfGone(publicId, err);

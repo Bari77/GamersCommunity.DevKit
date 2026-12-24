@@ -153,7 +153,7 @@
                                             size="small"
                                             status="danger"
                                             type="button"
-                                            (click)="removeClick.emit(post)"
+                                            (click)="remove(post)"
                                         >
                                             <span>{{ copy.delete }}</span>
                                         </button>
@@ -184,3 +184,11 @@
         }
     </nb-card-body>
 </nb-card>
+
+<gc-conduct-dialog
+    purpose="removal"
+    [open]="asked() !== null"
+    [quote]="askedText()"
+    (confirmed)="decide($event)"
+    (dismissed)="asked.set(null)"
+/>

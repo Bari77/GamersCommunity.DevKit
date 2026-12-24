@@ -115,7 +115,11 @@
                                                         type="button"
                                                         class="gc-lfg-chat__menu-item"
                                                         [disabled]="message.isReported"
-                                                        (click)="ask($event, 'report')"
+                                                        (click)="
+                                                            opensDialog(message, 'report')
+                                                                ? openDialog(menu, message, 'report')
+                                                                : ask($event, 'report')
+                                                        "
                                                     >
                                                         <nb-icon
                                                             class="gc-lfg-chat__menu-icon--report"
@@ -129,7 +133,11 @@
                                                     <button
                                                         type="button"
                                                         class="gc-lfg-chat__menu-item"
-                                                        (click)="ask($event, 'delete')"
+                                                        (click)="
+                                                            opensDialog(message, 'delete')
+                                                                ? openDialog(menu, message, 'delete')
+                                                                : ask($event, 'delete')
+                                                        "
                                                     >
                                                         <nb-icon
                                                             class="gc-lfg-chat__menu-icon--delete"
@@ -241,3 +249,11 @@
         }
     </div>
 </section>
+
+<gc-conduct-dialog
+    [open]="asked() !== null"
+    [purpose]="asked()?.action === 'delete' ? 'removal' : 'report'"
+    [quote]="asked()?.message?.body ?? ''"
+    (confirmed)="decide($event)"
+    (dismissed)="asked.set(null)"
+/>

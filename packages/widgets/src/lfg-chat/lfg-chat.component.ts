@@ -12,8 +12,9 @@ import {
 } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { RouterLink } from "@angular/router";
-import { SkeletonComponent } from "@gamerscommunity-dev/gc-ui";
+import { ConductDialogComponent, ConductReason, SkeletonComponent } from "@gamerscommunity-dev/gc-ui";
 import { NbChatModule, NbIconModule, NbPopoverModule, NbSelectModule, NbTooltipModule } from "@nebular/theme";
+import { LfgChatDecision } from "./lfg-chat-decision.model";
 import { LfgChatMessage } from "./lfg-chat-message.model";
 import { LfgChatPosterOption } from "./lfg-chat-poster-option.model";
 import { LfgChatLabels } from "./lfg-chat-labels.model";
@@ -60,6 +61,7 @@ export const DEFAULT_LFG_CHAT_LABELS: LfgChatLabels = {
     standalone: true,
     selector: "gc-lfg-chat",
     imports: [
+        ConductDialogComponent,
         DatePipe,
         FormsModule,
         NgTemplateOutlet,
@@ -94,6 +96,11 @@ export class LfgChatComponent {
     public readonly canDeleteOwn = input(false);
     /** Adds Report to the menu of the messages of the others. */
     public readonly canReport = input(false);
+    /**
+     * Asks for the broken rule before a report, and before a moderator deletes a message. The answers come through
+     * {@link removeDecision} and {@link reportDecision} instead of {@link removeClick} and {@link reportClick}. Needs a game on Core 10.17.
+     */
+    public readonly askReason = input(false);
     /** Text put back in the composer, e.g. a message that was refused. */
     public readonly draft = input("");
     public readonly labels = input<Partial<LfgChatLabels>>({});
@@ -106,12 +113,20 @@ export class LfgChatComponent {
     /** Emitted once the visitor has confirmed. */
     public readonly reportClick = output<LfgChatMessage>();
 
+    /** Only with {@link askReason}. */
+    public readonly removeDecision = output<LfgChatDecision>();
+    /** Only with {@link askReason}. */
+    public readonly reportDecision = output<LfgChatDecision>();
+
     protected readonly messagePlaceholders = [0, 1, 2, 3];
     protected readonly stickToBottom = signal(true);
     protected readonly pendingBelowCount = signal(0);
     protected readonly rows = computed(() => toLfgChatRows(this.messages()));
     /** What the open menu asks to confirm; only one menu is open at a time. */
     protected readonly confirming = signal<LfgChatAction | null>(null);
+
+    /** Message the dialog is about. */
+    protected readonly asked = signal<{ message: LfgChatMessage; action: LfgChatAction } | null>(null);
 
     protected readonly leadingSlot = contentChild(LfgChatLeadingDirective);
     protected readonly metaSlot = contentChild(LfgChatMetaDirective);
@@ -175,6 +190,16 @@ export class LfgChatComponent {
         return { ...DEFAULT_LFG_CHAT_LABELS, ...this.labels() };
     }
 
+    /** The dialog asks why, so the menu has nothing left to confirm. */
+    protected opensDialog(message: LfgChatMessage, action: LfgChatAction): boolean {
+        return this.askReason() && (action === "report" || !message.isMine);
+    }
+
+    protected openDialog(menu: { hide(): void }, message: LfgChatMessage, action: LfgChatAction): void {
+        menu.hide();
+        this.asked.set({ message, action });
+    }
+
     protected ask(event: Event, action: LfgChatAction): void {
         // The menu closes on a click outside it, and the clicked item is about to leave it.
         event.stopPropagation();
@@ -182,7 +207,23 @@ export class LfgChatComponent {
     }
 
     protected confirm(message: LfgChatMessage, action: LfgChatAction): void {
+        if (this.askReason()) {
+            this.removeDecision.emit({ message, reason: null });
+            return;
+        }
+
         (action === "delete" ? this.removeClick : this.reportClick).emit(message);
+    }
+
+    protected decide(reason: ConductReason): void {
+        const asked = this.asked();
+        this.asked.set(null);
+        if (asked) {
+            (asked.action === "delete" ? this.removeDecision : this.reportDecision).emit({
+                message: asked.message,
+                reason,
+            });
+        }
     }
 
     protected onChatSend(event: { message: string; files: File[] }): void {

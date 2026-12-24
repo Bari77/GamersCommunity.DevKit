@@ -1,3 +1,4 @@
+import { EmbedProvider } from "./embed-provider";
 import { GC_LINK_NETWORKS } from "./link-networks";
 
 /** Shape shared by the gallery widgets, whatever backend feeds them. */
@@ -40,7 +41,7 @@ export function videoEmbedUrl(raw: string): string | null {
 
     const youtube = /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/.exec(value);
     if (youtube) {
-        return `https://www.youtube.com/embed/${youtube[1]}`;
+        return `https://www.youtube-nocookie.com/embed/${youtube[1]}`;
     }
 
     const vimeo = /vimeo\.com\/(?:video\/)?(\d+)/.exec(value);
@@ -64,6 +65,24 @@ export function videoEmbedUrl(raw: string): string | null {
     }
 
     return null;
+}
+
+const EMBED_PROVIDERS: Readonly<Record<string, EmbedProvider>> = {
+    "www.youtube-nocookie.com": { name: "YouTube", policyUrl: "https://policies.google.com/privacy" },
+    "player.vimeo.com": { name: "Vimeo", policyUrl: "https://vimeo.com/privacy" },
+    "player.twitch.tv": { name: "Twitch", policyUrl: "https://www.twitch.tv/p/legal/privacy-notice/" },
+    "clips.twitch.tv": { name: "Twitch", policyUrl: "https://www.twitch.tv/p/legal/privacy-notice/" },
+    "www.dailymotion.com": { name: "Dailymotion", policyUrl: "https://legal.dailymotion.com/en/privacy-policy/" },
+};
+
+/** Site behind a player address, or `null` when it is not one this file builds. */
+export function embedProvider(playerUrl: string): EmbedProvider | null {
+    try {
+        const url = new URL(playerUrl);
+        return url.protocol === "https:" ? (EMBED_PROVIDERS[url.hostname] ?? null) : null;
+    } catch {
+        return null;
+    }
 }
 
 /** Hosts that do not carry their network key, checked before the key itself. */

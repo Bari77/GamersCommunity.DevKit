@@ -117,6 +117,13 @@ export interface LfgChatMessage {
             description: "Signaler dans le menu des messages des autres.",
         },
         {
+            name: "askReason",
+            type: "boolean",
+            default: "false",
+            description:
+                "Demande la règle enfreinte avant un signalement ou la suppression du message d'un autre. Exige un jeu sur Core 10.17.",
+        },
+        {
             name: "draft",
             type: "string",
             default: "''",
@@ -136,5 +143,7 @@ export interface LfgChatMessage {
         { name: "selectPoster", type: "string", description: "publicId choisi dans le picker." },
         { name: "removeClick", type: "LfgChatMessage", description: "Suppression confirmée d’un message." },
         { name: "reportClick", type: "LfgChatMessage", description: "Signalement confirmé d’un message." },
+        { name: "removeDecision", type: "LfgChatDecision", description: "Remplace removeClick avec askReason." },
+        { name: "reportDecision", type: "LfgChatDecision", description: "Remplace reportClick avec askReason." },
     ];
 }

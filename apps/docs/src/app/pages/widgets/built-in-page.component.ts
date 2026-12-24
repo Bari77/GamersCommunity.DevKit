@@ -4,6 +4,7 @@ import {
     GcLink,
     LinkListComponent,
     MediaGalleryComponent,
+    ExternalPlayerComponent,
     TwitchEmbedComponent,
 } from "@gamerscommunity-dev/gc-widgets";
 import { ApiTableComponent } from "../../shared/api-table.component";
@@ -23,6 +24,7 @@ import { PageComponent } from "../../shared/page.component";
         CodeBlockComponent,
         LinkListComponent,
         MediaGalleryComponent,
+        ExternalPlayerComponent,
         TwitchEmbedComponent,
     ],
     templateUrl: "./built-in-page.component.html",
@@ -62,6 +64,9 @@ export class BuiltInPageComponent {
     title?: string | null;
     thumbnailUrl?: string | null;
 }`;
+
+    protected readonly playerUrl = "https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ";
+    protected readonly playerHtml = `<gc-external-player [url]="videoEmbedUrl(address)" title="Vidéo de démonstration" />`;
 
     protected readonly linkInputs: ApiRow[] = [
         {

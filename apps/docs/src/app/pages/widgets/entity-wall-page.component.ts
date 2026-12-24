@@ -52,6 +52,13 @@ export class EntityWallPageComponent {
             default: "false",
             description: "Supprimer tout post sans voir la file (modérateur du site ou du jeu).",
         },
+        {
+            name: "askReason",
+            type: "boolean",
+            default: "false",
+            description:
+                "Demande la règle enfreinte avant de supprimer le post d'un autre. Exige un jeu sur Core 10.17.",
+        },
         { name: "playerPublicId", type: "string | null", default: "null", description: "Pour isMine / édition." },
         { name: "loading", type: "boolean", default: "false", description: "Squelette du fil." },
         { name: "loadingPending", type: "boolean", default: "false", description: "Squelette de la file." },
@@ -75,6 +82,7 @@ export class EntityWallPageComponent {
             description: "Approuver ou rejeter un post en file.",
         },
         { name: "removeClick", type: "EntityWallPost", description: "Suppression d’un post." },
+        { name: "removeDecision", type: "EntityWallRemoval", description: "Remplace removeClick avec askReason." },
         { name: "editStart", type: "EntityWallPost", description: "Entrée en mode édition." },
     ];
 }

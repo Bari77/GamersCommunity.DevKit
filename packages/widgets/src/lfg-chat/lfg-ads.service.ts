@@ -1,8 +1,11 @@
 import { inject } from "@angular/core";
 import { BaseService, DtoConvertibleClass, GAME_MEMBERSHIP_CONFIG } from "@gamerscommunity-dev/gc-sdk";
+import { ConductReason } from "@gamerscommunity-dev/gc-ui";
 import { Observable } from "rxjs";
 import { LfgAdCreateRequestDto } from "./lfg-ad-create-request.dto";
+import { LfgAdDeleteRequestDto } from "./lfg-ad-delete-request.dto";
 import { LfgAdPageRequestDto } from "./lfg-ad-page-request.dto";
+import { LfgAdReportRequestDto } from "./lfg-ad-report-request.dto";
 import { LfgAdTargetRequestDto } from "./lfg-ad-target-request.dto";
 import { LfgAdDto } from "./lfg-ad.dto";
 import { LfgAd } from "./lfg-ad.model";
@@ -40,13 +43,19 @@ export abstract class LfgAdsService<
     }
 
     /** For the author, and the moderators of the site and of the game. */
-    public remove(publicId: string): Observable<LfgAdTargetRequestDto> {
-        const payload: LfgAdTargetRequestDto = { publicId };
+    public remove(publicId: string, reason?: ConductReason | null): Observable<LfgAdTargetRequestDto> {
+        const payload: LfgAdDeleteRequestDto = {
+            publicId,
+            ...(reason ? { rule: reason.rule, explanation: reason.text } : {}),
+        };
         return this.http.post<LfgAdTargetRequestDto>(this.getURL("actions/Delete"), payload);
     }
 
-    public report(publicId: string): Observable<LfgAdTargetRequestDto> {
-        const payload: LfgAdTargetRequestDto = { publicId };
+    public report(publicId: string, reason?: ConductReason | null): Observable<LfgAdTargetRequestDto> {
+        const payload: LfgAdReportRequestDto = {
+            publicId,
+            ...(reason ? { rule: reason.rule, details: reason.text } : {}),
+        };
         return this.http.post<LfgAdTargetRequestDto>(this.getURL("actions/Report"), payload);
     }
 }

@@ -4,20 +4,20 @@ import {
     computed,
     effect,
     ElementRef,
-    inject,
     input,
     output,
     signal,
     untracked,
     viewChild,
 } from "@angular/core";
-import { DomSanitizer, SafeResourceUrl } from "@angular/platform-browser";
 import { GcGalleryItem, videoEmbedUrl } from "../../media";
+import { ExternalPlayerComponent } from "../external-player/external-player.component";
 
 @Component({
     selector: "gc-media-gallery",
     standalone: true,
     changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [ExternalPlayerComponent],
     templateUrl: "./media-gallery.component.html",
     styleUrl: "./media-gallery.component.scss",
 })
@@ -59,18 +59,14 @@ export class MediaGalleryComponent {
     protected readonly canAdd = computed(() => this.draftUrl().trim().length > 0);
 
     protected readonly videos = computed(() =>
-        this.items().map((item) => {
-            const embed = videoEmbedUrl(item.url);
-            return {
-                url: item.url,
-                title: item.title ?? "",
-                embed: embed ? (this.sanitizer.bypassSecurityTrustResourceUrl(embed) as SafeResourceUrl) : null,
-            };
-        }),
+        this.items().map((item) => ({
+            url: item.url,
+            title: item.title ?? "",
+            embed: videoEmbedUrl(item.url),
+        })),
     );
 
     private readonly lightbox = viewChild<ElementRef<HTMLElement>>("lightbox");
-    private readonly sanitizer = inject(DomSanitizer);
 
     public constructor() {
         // A gridster item is `transform`ed, which would anchor a fixed-position

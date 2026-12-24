@@ -1,6 +1,13 @@
 export { BreadcrumbComponent } from "./breadcrumb/breadcrumb.component";
 export type { Breadcrumb } from "./breadcrumb/breadcrumb.model";
 export { CreateWallComponent } from "./create-wall/create-wall.component";
+export { ConductDialogComponent } from "./conduct-dialog/conduct-dialog.component";
+export type { ConductDialogCopy } from "./conduct-dialog/conduct-dialog-copy.model";
+export type { ConductLabels } from "./conduct-dialog/conduct-labels.model";
+export { CONDUCT_LABELS, DEFAULT_CONDUCT_LABELS } from "./conduct-dialog/conduct-labels.token";
+export type { ConductReason } from "./conduct-dialog/conduct-reason.model";
+export { CONDUCT_RULES } from "./conduct-dialog/conduct-rule.model";
+export type { ConductRule } from "./conduct-dialog/conduct-rule.model";
 export { DecisionPromptComponent } from "./decision-prompt/decision-prompt.component";
 export { EntityRowComponent } from "./entity-row/entity-row.component";
 export type { EntityRowFact } from "./entity-row/entity-row-fact.model";

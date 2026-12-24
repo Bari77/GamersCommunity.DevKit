@@ -179,3 +179,45 @@ test("Leaving the edition drops the changes", async (t) => {
     await page.waitForFunction(() => document.querySelectorAll("gridster-item").length === 5);
     assert.equal(await widgets.count(), 5);
 });
+
+test("A video of another site loads after a click, and the choice to always load it can be taken back", async (t) => {
+    const page = await open(t, "widgets/built-in");
+    const video = page.locator("gc-external-player").first();
+    const requests = [];
+    page.on("request", (request) => requests.push(request.url()));
+
+    await video.getByRole("button", { name: "Play the video" }).waitFor();
+    assert.equal(await page.locator("iframe").count(), 0);
+
+    await video.getByRole("checkbox").check();
+    await video.getByRole("button", { name: "Play the video" }).click();
+    await video.locator("iframe").waitFor();
+    assert.ok(requests.some((url) => url.startsWith("https://www.youtube-nocookie.com/embed/")));
+
+    await page.reload();
+    await video.locator("iframe").waitFor();
+    await video.getByRole("button", { name: "Ask again before loading YouTube" }).click();
+    await video.getByRole("button", { name: "Play the video" }).waitFor();
+    assert.equal(await video.locator("iframe").count(), 0);
+});
+
+test("The conduct dialog wants a rule, and an explanation before a removal", async (t) => {
+    const page = await open(t, "ui/conduct-dialog");
+    const dialog = page.getByRole("dialog");
+
+    await page.getByRole("button", { name: "Supprimer", exact: true }).click();
+    const submit = dialog.getByRole("button", { name: "Delete and tell the author" });
+    await dialog.getByRole("radio", { name: "Private information" }).check();
+    assert.ok(await submit.isDisabled());
+    await dialog.getByRole("textbox").fill("Phone number of another player");
+    await submit.click();
+    await page.locator(".gcd-state", { hasText: "privacy Phone number of another player" }).waitFor();
+
+    await page.getByRole("button", { name: "Signaler", exact: true }).click();
+    const send = dialog.getByRole("button", { name: "Send the report" });
+    assert.ok(await send.isDisabled());
+    await dialog.getByRole("radio", { name: "Private information" }).check();
+    await send.click();
+    await dialog.waitFor({ state: "detached" });
+    assert.deepEqual(page.errors, []);
+});

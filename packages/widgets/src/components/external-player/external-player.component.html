@@ -1,0 +1,26 @@
+@if (frameUrl(); as src) {
+    <iframe
+        class="gc-player__frame"
+        [src]="src"
+        [title]="title() || copy().heading"
+        allow="fullscreen; picture-in-picture"
+        allowfullscreen
+        referrerpolicy="strict-origin"
+    ></iframe>
+    @if (always()) {
+        <button type="button" class="gc-player__link" (click)="askAgain()">{{ copy().askAgain }}</button>
+    }
+} @else if (provider(); as site) {
+    <div class="gc-player__gate">
+        <strong>{{ copy().heading }}</strong>
+        <p class="gc-player__notice">
+            {{ copy().notice }}
+            <a [href]="site.policyUrl" target="_blank" rel="noopener noreferrer">{{ copy().policy }}</a>
+        </p>
+        <button type="button" class="gc-player__play" (click)="play(remember.checked)">{{ copy().play }}</button>
+        <label class="gc-player__always">
+            <input #remember type="checkbox" />
+            <span>{{ copy().always }}</span>
+        </label>
+    </div>
+}

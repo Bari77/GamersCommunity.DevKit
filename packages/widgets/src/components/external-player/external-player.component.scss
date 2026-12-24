@@ -1,0 +1,67 @@
+@use "../../styles/controls";
+
+:host {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.gc-player__frame,
+.gc-player__gate {
+    flex: 1 1 auto;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: var(--gc-player-min-height, 0);
+    aspect-ratio: var(--gc-player-ratio, 16 / 9);
+    border: 0;
+    border-radius: 0.5rem;
+    background: #0e1524;
+}
+
+.gc-player__gate {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    padding: 1rem;
+    color: #ffffff;
+    text-align: center;
+}
+
+.gc-player__notice {
+    margin: 0;
+    color: #c3c3e0;
+    font-size: 0.85rem;
+    line-height: 1.4;
+}
+
+.gc-player__notice a {
+    color: inherit;
+    text-decoration: underline;
+}
+
+.gc-player__play {
+    @include controls.primary-button;
+}
+
+.gc-player__always {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #c3c3e0;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.gc-player__link {
+    align-self: flex-start;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #c3c3e0;
+    font: inherit;
+    font-size: 0.8rem;
+    text-decoration: underline;
+    cursor: pointer;
+}

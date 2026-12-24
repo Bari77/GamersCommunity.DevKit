@@ -3,14 +3,11 @@
     height: 100%;
 }
 
-.gc-twitch__frame {
-    display: block;
-    width: 100%;
+.gc-twitch__player {
+    --gc-player-min-height: 12rem;
+    --gc-player-ratio: auto;
+
     height: 100%;
-    min-height: 12rem;
-    border: 0;
-    border-radius: 0.5rem;
-    background: #000;
 }
 
 .gc-twitch__empty {

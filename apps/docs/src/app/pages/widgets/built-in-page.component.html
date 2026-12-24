@@ -58,6 +58,23 @@
         </p>
     </div>
 
+    <h2>gc-external-player</h2>
+
+    <p>
+        Lecteur d'un autre site, utilisé par la galerie et par
+        <code>gc-twitch-embed</code>
+        . Rien n'est demandé à ce site avant que le visiteur lance la vidéo, ou choisisse de toujours charger ce lecteur
+        sur son appareil. Une application fournit ses traductions une fois avec le jeton
+        <code>EMBED_LABELS</code>
+        , où
+        <code>&#123;provider&#125;</code>
+        est remplacé par le nom du site.
+    </p>
+
+    <gcd-demo title="Vidéo au clic" [html]="playerHtml" [bare]="true">
+        <gc-external-player [url]="playerUrl" title="Vidéo de démonstration" />
+    </gcd-demo>
+
     <h2>gc-twitch-embed</h2>
 
     <p>

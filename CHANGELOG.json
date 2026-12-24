@@ -1,5 +1,37 @@
 [
     {
+        "version": "3.3.0",
+        "date": "2026-12-24",
+        "summary": "Reports and removals name the broken rule, and nothing is loaded from another site before the visitor asks for it.",
+        "changes": [
+            {
+                "package": "gc-ui",
+                "kind": "added",
+                "text": "gc-conduct-dialog: asks for the broken rule and an explanation before a report, or before a moderator deletes a content. Translations through CONDUCT_LABELS."
+            },
+            {
+                "package": "gc-widgets",
+                "kind": "added",
+                "text": "askReason on gc-lfg-chat and gc-entity-wall, with removeDecision and reportDecision: the dialog replaces the confirmation when the content belongs to someone else. LfgAdsService and LfgChatStore send the rule. Off by default, needs a game on Core 10.17."
+            },
+            {
+                "package": "gc-widgets",
+                "kind": "added",
+                "text": "gc-external-player: the player of another site, loaded once the visitor asks for the video or chose to always load that site. Translations through EMBED_LABELS."
+            },
+            {
+                "package": "gc-widgets",
+                "kind": "changed",
+                "text": "gc-media-gallery and gc-twitch-embed no longer contact the video site before a click. YouTube videos use youtube-nocookie.com."
+            },
+            {
+                "package": "gc-theme",
+                "kind": "changed",
+                "text": "Orbitron is served by the application instead of Google Fonts."
+            }
+        ]
+    },
+    {
         "version": "3.2.0",
         "date": "2026-12-23",
         "summary": "The player sheet, the LFG chat logic and the base of the search page move out of the games.",

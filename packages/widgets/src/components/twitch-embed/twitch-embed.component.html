@@ -1,11 +1,5 @@
 @if (playerUrl(); as url) {
-    <iframe
-        class="gc-twitch__frame"
-        [src]="url"
-        [title]="channel()"
-        allowfullscreen
-        referrerpolicy="strict-origin"
-    ></iframe>
+    <gc-external-player class="gc-twitch__player" [url]="url" [title]="channel()" />
 } @else {
     <p class="gc-twitch__empty">{{ emptyLabel() }}</p>
 }

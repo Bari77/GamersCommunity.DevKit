@@ -1,0 +1,39 @@
+<gcd-page
+    lead="Demande quelle règle un contenu enfreint, avant un signalement ou avant sa suppression par un modérateur."
+>
+    <p>
+        Les codes sont ceux de
+        <code>ConductRules</code>
+        dans le Core : le serveur les enregistre et l'auteur d'un contenu supprimé lit la règle et l'explication. Pour
+        une suppression, l'explication est obligatoire.
+    </p>
+
+    <gcd-demo title="Signaler ou supprimer" [html]="html">
+        <button type="button" class="gcd-demo-button" (click)="purpose.set('report')">Signaler</button>
+        <button type="button" class="gcd-demo-button" (click)="purpose.set('removal')">Supprimer</button>
+
+        <gc-conduct-dialog
+            [open]="purpose() !== null"
+            [purpose]="purpose() ?? 'report'"
+            quote="Compte à vendre, me contacter en privé."
+            (confirmed)="confirm($event)"
+            (dismissed)="purpose.set(null)"
+        />
+
+        <p class="gcd-state">
+            Dernière réponse :
+            <strong>{{ answer() }}</strong>
+        </p>
+    </gcd-demo>
+
+    <h2>Traductions</h2>
+
+    <p>Une application fournit ses textes une fois, dans ses routes ou à son démarrage.</p>
+
+    <gcd-code language="typescript" [code]="labelsSnippet" />
+
+    <h2>API</h2>
+
+    <gcd-api heading="Entrées" [rows]="inputs" />
+    <gcd-api heading="Sorties" [rows]="outputs" [showDefault]="false" />
+</gcd-page>
